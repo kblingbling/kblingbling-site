@@ -85,6 +85,22 @@
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Cormorant Garamond ships oldstyle (x-height) figures by default, so a "1"
+       renders as a small glyph (`1분` looked like `ɪ분`) and prices sagged below
+       the baseline. Force full-height lining numerals for every number. */
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+  }
+
+  /* Same lining figures on the serif display pieces, stated explicitly so the
+     look does not depend on inheritance. */
+  h1, h2, h3, h4, summary,
+  .brand-text strong,
+  .cal-head strong,
+  .addon-price,
+  .est-banner strong {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
   }
 
   /* Warm ivory canvas with soft champagne silk light */
