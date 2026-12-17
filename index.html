@@ -81,6 +81,8 @@
     color: var(--text);
     font-family: var(--sans);
     line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -590,7 +592,10 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    gap: 10px;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto 12px;
     padding: 0 2px;
   }
   .cal-head strong {
@@ -617,6 +622,9 @@
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 4px;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
     text-align: center;
   }
   .cal-dow {
@@ -633,8 +641,8 @@
     border: none;
     background: transparent;
     color: var(--text);
-    border-radius: 999px;
-    padding: 8px 0;
+    border-radius: 10px;
+    padding: 9px 0;
     font-family: var(--sans);
     font-size: 12.5px;
     font-weight: 500;
