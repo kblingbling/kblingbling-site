@@ -775,6 +775,22 @@
   }
   .cal-day.empty { cursor: default; }
   .cal-day.empty:hover { background: transparent; }
+  .cal-day.off {
+    color: var(--muted);
+    opacity: 0.34;
+    cursor: not-allowed;
+    font-weight: 400;
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .cal-day.off:hover { background: transparent; }
+  .date-note {
+    margin: 9px 2px 0;
+    font-size: 11.5px;
+    letter-spacing: 0.02em;
+    color: var(--gold-deep);
+    font-weight: 500;
+  }
   .time-note {
     margin-top: 8px;
     font-size: 11.5px;
@@ -1233,6 +1249,7 @@
         </div>
         <div class="cal-grid" id="calGrid"></div>
       </div>
+      <p class="date-note" id="dateNote"></p>
 
       <span class="field-label" id="t_lblTime"></span>
       <div class="chip-row" data-group="timeSlot" id="timeRow"></div>
@@ -1348,6 +1365,7 @@ const I18N = {
     ],
 
     lblDate: '3. 희망 날짜',
+    dateNote: '평일(월–금) 예약 가능',
     dows: ['일', '월', '화', '수', '목', '금', '토'],
     monthFmt: (y, m) => `${y}년 ${m}월`,
     dateFmt: (y, m, d, dow) => `${y}년 ${m}월 ${d}일 (${dow})`,
@@ -1519,6 +1537,7 @@ const I18N = {
     ],
 
     lblDate: '3. Preferred Date',
+    dateNote: 'Available Mon–Fri',
     dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     monthFmt: (y, m) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`,
     dateFmt: (y, m, d, dow) => `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y} (${dow})`,
@@ -1638,12 +1657,26 @@ const I18N = {
   }
 };
 
+// Weekends are not bookable: Sat = 6, Sun = 0. Keep the chosen date on a weekday.
+function isWeekendIso(iso) {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  const dow = new Date(y, m - 1, d).getDay();
+  return dow === 0 || dow === 6;
+}
+function nearestWeekdayIso(iso) {
+  if (!isWeekendIso(iso)) return iso;
+  const [y, m, d] = String(iso).split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  while (dt.getDay() === 0 || dt.getDay() === 6) dt.setDate(dt.getDate() + 1);
+  return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+}
+
 const state = {
   lang: localStorage.getItem('kbb_lang') || 'ko',
   spaceId: localStorage.getItem('kbb2_spaceId') || 's3',
   addonIds: JSON.parse(localStorage.getItem('kbb2_addonIds') || '[]'),
   timeId: localStorage.getItem('kbb2_timeId') || 'am',
-  date: localStorage.getItem('kbb2_date') || '2027-01-15'
+  date: nearestWeekdayIso(localStorage.getItem('kbb2_date') || '2027-01-15')
 };
 
 let calYear = Number(state.date.split('-')[0]) || 2027;
@@ -1755,9 +1788,15 @@ function render() {
   for (let i = 0; i < firstDay; i++) calHtml += `<div class="cal-day empty"></div>`;
   for (let day = 1; day <= daysInMonth; day++) {
     const iso = `${calYear}-${String(calMonth).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
-    calHtml += `<button type="button" class="cal-day ${iso === state.date ? 'selected' : ''}" data-iso="${iso}">${day}</button>`;
+    const dow = new Date(calYear, calMonth - 1, day).getDay();
+    if (dow === 0 || dow === 6) {
+      calHtml += `<button type="button" class="cal-day off" disabled aria-disabled="true" title="${t.dateNote}">${day}</button>`;
+    } else {
+      calHtml += `<button type="button" class="cal-day ${iso === state.date ? 'selected' : ''}" data-iso="${iso}">${day}</button>`;
+    }
   }
   document.getElementById('calGrid').innerHTML = calHtml;
+  document.getElementById('dateNote').textContent = t.dateNote;
 
   // Totals & WhatsApp message
   const spaceObj = t.spaces.find(s => s.id === state.spaceId) || t.spaces[2];
@@ -1857,7 +1896,7 @@ document.getElementById('calNext').addEventListener('click', () => {
 });
 document.getElementById('calGrid').addEventListener('click', e => {
   const b = e.target.closest('.cal-day[data-iso]');
-  if (!b) return;
+  if (!b || isWeekendIso(b.dataset.iso)) return;
   state.date = b.dataset.iso;
   localStorage.setItem('kbb2_date', state.date);
   render();
