@@ -463,6 +463,20 @@
     color: var(--gold-deep);
     font-weight: 500;
   }
+  .price-rule {
+    padding: 11px 20px 12px;
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #8A6A2F;
+  }
+  @media (prefers-color-scheme: dark) {
+    .price-rule { color: var(--gold-deep); }
+  }
 
   /* ---------- Services ---------- */
   .services-grid {
@@ -600,8 +614,19 @@
     transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
   }
   .chip .cp {
+    margin-left: 3px;
     font-weight: 700;
     color: var(--gold-deep);
+  }
+  .chip .c-sqft {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    color: var(--muted);
+  }
+  .chip.active .c-sqft { color: var(--gold-pale); opacity: 0.9; }
+  @media (prefers-color-scheme: dark) {
+    .chip.active .c-sqft { color: #1A1713; opacity: 0.75; }
   }
   .chip:hover { border-color: var(--line-strong); }
   .chip.active {
@@ -634,6 +659,18 @@
   .space-note b {
     color: var(--gold-deep);
     font-weight: 600;
+  }
+  .rule-note {
+    margin: 7px 0 0;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.6;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #8A6A2F;
+  }
+  @media (prefers-color-scheme: dark) {
+    .rule-note { color: var(--gold-deep); }
   }
 
   .addon-check {
@@ -1236,6 +1273,7 @@
       <span class="field-label" id="t_lblSpace"></span>
       <div class="chip-row" data-group="space" id="spaceRow"></div>
       <div class="space-note" id="spaceNote"></div>
+      <p class="rule-note" id="spaceRule"></p>
 
       <span class="field-label" id="t_lblAddons"></span>
       <div id="addonOptions"></div>
@@ -1321,16 +1359,17 @@ const I18N = {
     heroCta: '1분 간편 견적',
 
     priceTitle: '올인 요금표',
-    priceSub: '침실 수 기준 · 추가금 없는 정찰제',
+    priceSub: '침실 수·면적(sqft) 기준 · 추가금 없는 정찰제',
     priceRows: [
-      { name: 'Studio · 1BR', bath: '욕실 1', price: 'S$280' },
-      { name: '2BR', bath: '욕실 2개 이하', price: 'S$350' },
-      { name: '3BR', bath: '욕실 2개 이하', price: 'S$450' },
-      { name: '4BR+', bath: '욕실 3개 이하', price: 'S$550' },
-      { name: 'Landed · Penthouse', bath: '단독 · 복층', price: 'from S$850' }
+      { name: 'Studio · 1BR', bath: '~600 sqft 이하 · 욕실 1', price: 'S$280' },
+      { name: '2BR', bath: '~900 sqft 이하 · 욕실 2개 이하', price: 'S$350' },
+      { name: '3BR', bath: '~1,300 sqft 이하 · 욕실 2개 이하', price: 'S$450' },
+      { name: '4BR+', bath: '~1,700 sqft 이하 · 욕실 3개 이하', price: 'S$550' },
+      { name: 'Landed · Penthouse', bath: '1,700+ sqft · 별도 확인', price: 'from S$850' }
     ],
     priceNote: '<strong>모든 요금에 포함</strong> 출장 · 장비 · 약품 · 블링 풀패키지(W500 + 고온 스팀 + 창틀) · 구역별 표준 체크리스트 · 전후 사진 · 재청소 보증',
     priceNote2: '야간(6–10pm) +S$50 · 랜디드·펜트하우스는 사진 확인 후 무료 확정 견적',
+    ruleNote: '※ 방 개수와 면적(sqft) 중 더 큰 기준이 적용됩니다.',
 
     svcTitle: '제공 서비스',
     svcSub: '모든 서비스가 올인 요금에 포함됩니다',
@@ -1347,13 +1386,13 @@ const I18N = {
 
     quoteTitle: '1분 간편 견적 문의',
     quoteSub: '선택하시면 예상 요금이 자동 계산됩니다',
-    lblSpace: '1. 공간 크기 (침실 수 기준 · 올인클루시브)',
+    lblSpace: '1. 공간 크기 (침실 수·면적 기준 · 올인클루시브)',
     spaces: [
-      { id: 's1', label: 'Studio · 1BR', price: 280, name: 'Studio · 1BR (욕실 1)' },
-      { id: 's2', label: '2BR', price: 350, name: '2BR (욕실 2개 이하)' },
-      { id: 's3', label: '3BR', price: 450, name: '3BR (욕실 2개 이하)' },
-      { id: 's4', label: '4BR+', price: 550, name: '4BR+ (욕실 3개 이하)' },
-      { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
+      { id: 's1', label: 'Studio · 1BR', sqft: '~600 sqft', price: 280, name: 'Studio · 1BR (~600 sqft 이하 · 욕실 1)' },
+      { id: 's2', label: '2BR', sqft: '~900 sqft', price: 350, name: '2BR (~900 sqft 이하 · 욕실 2개 이하)' },
+      { id: 's3', label: '3BR', sqft: '~1,300 sqft', price: 450, name: '3BR (~1,300 sqft 이하 · 욕실 2개 이하)' },
+      { id: 's4', label: '4BR+', sqft: '~1,700 sqft', price: 550, name: '4BR+ (~1,700 sqft 이하 · 욕실 3개 이하)' },
+      { id: 's5', label: 'Landed · Penthouse', sqft: '1,700+ sqft', price: 850, from: true, name: 'Landed · Penthouse (1,700+ sqft)' }
     ],
     spaceNote: '<b>블링 풀패키지(W500 + 고온 스팀 + 창틀) 기본 포함</b> · 현장 추가금 없음 · 야간(6–10pm) +S$50',
 
@@ -1465,6 +1504,7 @@ const I18N = {
     faqTitle: '자주 묻는 질문',
     faqs: [
       { q: '요금에 무엇이 포함되나요?', a: '출장·장비·약품과 블링 풀패키지(W500 + 고온 스팀 + 창틀), 주방·욕실·거실/침실·안쪽 창문/창틀 청소가 모두 포함된 올인 요금입니다. 현장 추가금은 없습니다.' },
+      { q: '방 개수와 면적이 다른 티어에 걸치면 어느 요금이 적용되나요?', a: '방 개수 기준과 면적(sqft) 기준 중 더 큰 티어가 적용됩니다. 예를 들어 방이 2개여도 실면적이 1,500 sqft라면 4BR+ 요금(S$550)으로 진행됩니다.' },
       { q: '원하는 날짜에 방문할 수 있나요?', a: '네. 원하시는 날짜와 시간대(오전 8–12시, 오후 1–5시, 저녁 6–10시)를 조율해 방문합니다. 저녁 6–10시는 +S$50이 적용됩니다.' },
       { q: '커튼은 어떻게 청소하나요?', a: '커튼을 떼지 않고 걸어둔 채 현장에서 고온 스팀합니다. 단독 진행 시 일반 창문형(높이 ~1.8m) S$20/장, 풀사이즈(~3.0m) S$30/장이며 최소 S$100부터입니다. 홈클리닝과 함께 묶으면 일반 S$15/장, 풀사이즈 S$25/장(약 17~25% 할인)입니다. 층고 3m를 넘는 하이실링·복층은 사진 확인 후 별도 견적입니다.' },
       { q: '소파나 매트리스도 맡길 수 있나요?', a: '네. 패브릭 소파·카펫·러그·매트리스의 스팀·추출 케어를 업홀스터리 번들(+S$150)로 함께 진행합니다. 가죽 소파는 소재 손상·변색 위험으로 진행하지 않습니다.' },
@@ -1480,6 +1520,7 @@ const I18N = {
       `• 희망 일시: ${c.date} · ${c.time}`,
       `• 예상 견적: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
       `• ${c.incl}`,
+      '※ 방 개수와 면적(sqft) 중 더 큰 기준이 적용됩니다.',
       '가능한 일정 확인 부탁드립니다.'
     ].filter(Boolean).join('\n')
   },
@@ -1493,16 +1534,17 @@ const I18N = {
     heroCta: 'Get an Instant Quote',
 
     priceTitle: 'All-In Price List',
-    priceSub: 'By number of bedrooms · no hidden fees',
+    priceSub: 'By bedrooms or floor area (sqft) · no hidden fees',
     priceRows: [
-      { name: 'Studio · 1BR', bath: '1 bathroom', price: 'S$280' },
-      { name: '2BR', bath: 'Up to 2 bathrooms', price: 'S$350' },
-      { name: '3BR', bath: 'Up to 2 bathrooms', price: 'S$450' },
-      { name: '4BR+', bath: 'Up to 3 bathrooms', price: 'S$550' },
-      { name: 'Landed · Penthouse', bath: 'Detached · double-storey', price: 'from S$850' }
+      { name: 'Studio · 1BR', bath: '≤600 sqft · 1 bathroom', price: 'S$280' },
+      { name: '2BR', bath: '≤900 sqft · up to 2 bathrooms', price: 'S$350' },
+      { name: '3BR', bath: '≤1,300 sqft · up to 2 bathrooms', price: 'S$450' },
+      { name: '4BR+', bath: '≤1,700 sqft · up to 3 bathrooms', price: 'S$550' },
+      { name: 'Landed · Penthouse', bath: '1,700+ sqft · custom quote', price: 'from S$850' }
     ],
     priceNote: '<strong>Included in every price</strong> Travel · equipment · chemicals · Bling Full Package (W500 + high-temp steam + window tracks) · detailed room-by-room checklist · before/after photos · re-clean guarantee',
     priceNote2: 'Evening 6–10pm +S$50 · Landed & penthouse confirmed free after photos',
+    ruleNote: 'Note: whichever tier is larger — bedroom count or floor area (sqft) — applies.',
 
     svcTitle: 'Our Services',
     svcSub: 'Every service below is included in the all-in price',
@@ -1519,13 +1561,13 @@ const I18N = {
 
     quoteTitle: '1-Minute Instant Quote',
     quoteSub: 'Select your options to see the estimated total',
-    lblSpace: '1. Property Size (by bedrooms · all-inclusive)',
+    lblSpace: '1. Property Size (bedrooms or sqft · all-inclusive)',
     spaces: [
-      { id: 's1', label: 'Studio · 1BR', price: 280, name: 'Studio · 1BR (1 bathroom)' },
-      { id: 's2', label: '2BR', price: 350, name: '2BR (up to 2 bathrooms)' },
-      { id: 's3', label: '3BR', price: 450, name: '3BR (up to 2 bathrooms)' },
-      { id: 's4', label: '4BR+', price: 550, name: '4BR+ (up to 3 bathrooms)' },
-      { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
+      { id: 's1', label: 'Studio · 1BR', sqft: '≤600 sqft', price: 280, name: 'Studio · 1BR (≤600 sqft · 1 bathroom)' },
+      { id: 's2', label: '2BR', sqft: '≤900 sqft', price: 350, name: '2BR (≤900 sqft · up to 2 bathrooms)' },
+      { id: 's3', label: '3BR', sqft: '≤1,300 sqft', price: 450, name: '3BR (≤1,300 sqft · up to 2 bathrooms)' },
+      { id: 's4', label: '4BR+', sqft: '≤1,700 sqft', price: 550, name: '4BR+ (≤1,700 sqft · up to 3 bathrooms)' },
+      { id: 's5', label: 'Landed · Penthouse', sqft: '1,700+ sqft', price: 850, from: true, name: 'Landed · Penthouse (1,700+ sqft)' }
     ],
     spaceNote: '<b>Bling Full Package (W500 + high-temp steam + window tracks) included</b> · no on-site extras · evening 6–10pm +S$50',
 
@@ -1637,6 +1679,7 @@ const I18N = {
     faqTitle: 'Frequently Asked Questions',
     faqs: [
       { q: 'What is included in the price?', a: 'Travel, equipment, chemicals and the Bling Full Package (W500 + high-temp steam + window tracks), plus kitchen, bathroom, living/bedroom and interior window/track cleaning — all in one all-in price. Nothing is added on the day.' },
+      { q: 'What if my bedroom count and floor area fall into different tiers?', a: 'Whichever tier is larger applies. A 2-bedroom home of 1,500 sqft, for example, is quoted at the 4BR+ rate (S$550).' },
       { q: 'Can you come on the date I want?', a: 'Yes. We agree the date and the time slot that suits you — 8–12am, 1–5pm or 6–10pm — and arrive on time. The evening 6–10pm slot adds +S$50.' },
       { q: 'How is curtain cleaning done?', a: 'Curtains stay hanging and are steamed on site. On its own: standard windows (up to ~1.8m) S$20 per panel and full-size (up to ~3.0m) S$30 per panel, from a S$100 minimum. Bundled with home cleaning: S$15 per standard panel and S$25 per full-size panel (about 17–25% off). Anything above 3m, or double-height ceilings, is quoted after photos.' },
       { q: 'Can you clean my sofa or mattress?', a: 'Yes. Fabric sofa, carpet, rug and mattress steam/extraction care is available as the upholstery bundle (+S$150). Leather sofas are not treated because of damage and discolouration risk.' },
@@ -1652,6 +1695,7 @@ const I18N = {
       `• Preferred Date & Time: ${c.date} · ${c.time}`,
       `• Estimated Quote: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
       `• ${c.incl}`,
+      'Note: whichever tier is larger — bedroom count or floor area (sqft) — applies.',
       'Please let me know your availability!'
     ].filter(Boolean).join('\n')
   }
@@ -1730,6 +1774,7 @@ function render() {
       ${t.priceNote}
       <em>${t.priceNote2}</em>
     </div>
+    <div class="price-rule">${t.ruleNote}</div>
   `;
 
   document.getElementById('servicesGrid').innerHTML = t.services.map(s => `
@@ -1741,8 +1786,9 @@ function render() {
   `).join('');
 
   document.getElementById('spaceRow').innerHTML = t.spaces.map(sp => `
-    <button type="button" class="chip ${state.spaceId === sp.id ? 'active' : ''}" data-space="${sp.id}">${sp.label} <span class="cp">${sp.from ? 'from ' : ''}S$${sp.price}${sp.from ? '' : ''}</span></button>
+    <button type="button" class="chip ${state.spaceId === sp.id ? 'active' : ''}" data-space="${sp.id}">${sp.label} <span class="c-sqft">${sp.sqft}</span> <span class="cp">${sp.from ? 'from ' : ''}S$${sp.price}${sp.from ? '' : ''}</span></button>
   `).join('');
+  document.getElementById('spaceRule').textContent = t.ruleNote;
 
   document.getElementById('addonOptions').innerHTML = t.addons.map(a => `
     <button type="button" class="addon-check ${state.addonIds.includes(a.id) ? 'active' : ''}" data-addon="${a.id}">
