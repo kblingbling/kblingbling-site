@@ -679,6 +679,23 @@
     color: var(--gold-deep);
     white-space: nowrap;
   }
+  .addon-price.unit {
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .est-extra {
+    display: block;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.35;
+    color: rgba(233, 214, 174, 0.88);
+    white-space: normal;
+    margin-top: 3px;
+  }
 
   /* ---------- Calendar ---------- */
   .cal-box {
@@ -1282,7 +1299,7 @@ const I18N = {
     heroBadge: '✨ 싱가포르 HDB · 콘도 주거 전문 · 2027년 1월 오픈',
     heroTitle: '깨끗함에 정성을 더하다',
     heroDesc: '추가금 없는 올인클루시브 정찰제. 출장·장비·약품부터 블링 풀패키지(W500 + 고온 스팀 + 창틀)까지 한 가격에 담았습니다. 보이지 않는 곳까지 한국식 세심함으로 마무리합니다.',
-    heroPoints: ['추가금 없는 올인클루시브', '블링 풀패키지 기본 포함', '주말·공휴일 할증 없음'],
+    heroPoints: ['추가금 없는 올인클루시브', '블링 풀패키지 기본 포함', '전후 사진 · 재청소 보증'],
     heroFromLabel: '올인 요금',
     heroCta: '1분 간편 견적',
 
@@ -1296,7 +1313,7 @@ const I18N = {
       { name: 'Landed · Penthouse', bath: '단독 · 복층', price: 'from S$850' }
     ],
     priceNote: '<strong>모든 요금에 포함</strong> 출장 · 장비 · 약품 · 블링 풀패키지(W500 + 고온 스팀 + 창틀) · 구역별 표준 체크리스트 · 전후 사진 · 재청소 보증',
-    priceNote2: '야간(6–10pm) +S$50 · 주말·공휴일 할증 없음 · 랜디드·펜트하우스는 사진 확인 후 무료 확정 견적',
+    priceNote2: '야간(6–10pm) +S$50 · 랜디드·펜트하우스는 사진 확인 후 무료 확정 견적',
 
     svcTitle: '제공 서비스',
     svcSub: '모든 서비스가 올인 요금에 포함됩니다',
@@ -1304,7 +1321,7 @@ const I18N = {
       { id: 'movein', icon: '🏠', name: '입주청소', desc: '새 집 입주 전, 먼지와 잔여 오염을 꼼꼼하게 제거해 바로 생활할 수 있게 준비합니다.' },
       { id: 'moveout', icon: '📦', name: '이사청소 · 핸드오버', desc: '퇴실 및 핸드오버 기준에 맞춰 주방·욕실·수납장 내부까지 깔끔하게 정리합니다.' },
       { id: 'deep', icon: '🧹', name: '딥 클리닝', desc: '패브릭 소파(가죽 제외)·카펫·매트리스·고온 스팀 케어까지, 거주 중인 집 전체를 집중 케어합니다.' },
-      { id: 'curtain', icon: '🪟', name: '커튼 청소', desc: '떼지 않고 걸어둔 채 현장 고온 스팀. 일반(~1.8m) S$25 · 풀사이즈(~3.0m) S$35/장, 홈클리닝 묶음 시 15% 할인 S$21 / S$30.' },
+      { id: 'curtain', icon: '🪟', name: '커튼 청소', desc: '떼지 않고 걸어둔 채 현장 고온 스팀. 단독 일반(~1.8m) S$20 · 풀사이즈(~3.0m) S$30/장(최소 S$100), 홈클리닝 묶음 시 일반 S$15 · 풀사이즈 S$25/장(약 17~25% 할인). 3m 초과 하이실링은 별도 견적.' },
       { id: 'aircon', icon: '❄️', name: '에어컨 케어', desc: '실내기 외부 커버·송풍구 먼지 제거는 기본 포함. 화학세척·분해 정비는 전문 업체 별도 견적입니다.' }
     ],
     handoverTitle: '🛠️ 핸드오버 추가 작업 (보수 · 페인트 · 바닥 외)',
@@ -1321,12 +1338,12 @@ const I18N = {
       { id: 's4', label: '4BR+', price: 550, name: '4BR+ (욕실 3개 이하)' },
       { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
     ],
-    spaceNote: '<b>블링 풀패키지(W500 + 고온 스팀 + 창틀) 기본 포함</b> · 주말·공휴일 할증 없음 · 현장 추가금 없음',
+    spaceNote: '<b>블링 풀패키지(W500 + 고온 스팀 + 창틀) 기본 포함</b> · 현장 추가금 없음 · 야간(6–10pm) +S$50',
 
     lblAddons: '2. 추가 옵션 선택 (선택사항)',
     addons: [
       { id: 'upholstery', name: '🛋️ 딥클리닝 업홀스터리 번들', sub: '패브릭 소파 · 매트리스 · 러그 스팀+추출 (가죽 제외)', price: 150 },
-      { id: 'curtain', name: '🪟 커튼 현장 스팀 (15% 묶음 할인)', sub: '일반 ~1.8m S$21/장 · 풀사이즈 ~3.0m S$30/장 · 6장 기준 · 3m 초과 하이실링은 별도 견적', price: 150 },
+      { id: 'curtain', name: '🪟 커튼 현장 스팀 추가', sub: '집 청소 묶음가: 일반 ~1.8m S$15/장 · 풀사이즈 ~3.0m S$25/장 · 3m 초과 하이실링은 별도 견적', price: 0, unit: true, priceLabel: 'S$15~25/장' },
       { id: 'fridgeoven', name: '❄️ 냉장고·오븐 내부 딥클리닝', sub: '내부 기름때·선반 분리 세척', price: 50 }
     ],
 
@@ -1342,7 +1359,7 @@ const I18N = {
       { id: 'eve', label: '🌙 저녁 6–10', val: '저녁 6:00 - 10:00 (+S$50)', evening: true }
     ],
     eveningFee: 50,
-    timeNote: '※ 저녁 6–10시는 야간 할증 +S$50이 예상 견적에 포함됩니다. 주말·공휴일은 할증이 없습니다.',
+    timeNote: '※ 저녁 6–10시는 야간 할증 +S$50이 예상 견적에 포함됩니다.',
 
     estSub: '예상 견적 (올인 기본 + 옵션)',
     estNormal: '출장·장비·약품·풀패키지 포함 · 현장 추가금 없음',
@@ -1350,8 +1367,10 @@ const I18N = {
     copyHint: '위 문구를 길게 눌러 복사하거나, 아래 버튼으로 WhatsApp에 바로 채워 보낼 수 있어요.',
     waBtn: '💬 WhatsApp으로 바로 보내기',
     stickyWa: '💬 WhatsApp 견적 문의',
-    inclLine: '블링 풀패키지(W500 + 고온 스팀 + 창틀) 포함 · 주말·공휴일 할증 없음',
+    inclLine: '블링 풀패키지(W500 + 고온 스팀 + 창틀) 포함 · 현장 추가금 없음',
     noOption: '없음',
+    curtainTag: ' + 커튼(S$15~25/장)',
+    curtainLine: '• 커튼 현장 스팀 추가 (집 청소 묶음가: 일반 ~1.8m S$15/장 · 풀사이즈 ~3.0m S$25/장, 창문 사진으로 장수 확인 · 3m 초과 별도)',
     askAvail: '가능한 일정 확인 부탁드립니다.',
 
     chkTitle: '구역별 세부 청소 내역',
@@ -1421,15 +1440,15 @@ const I18N = {
     promises: [
       { title: '➕ 추가금 없는 올인 정찰제', desc: '출장·장비·약품·풀패키지까지 한 가격. 현장에서 금액이 올라가지 않습니다.' },
       { title: '🪟 블링 풀패키지 기본 포함', desc: 'W500 + 고온 스팀 + 창틀 케어가 모든 요금에 기본으로 들어갑니다.' },
-      { title: '📅 주말·공휴일 할증 없음', desc: '토요일·일요일·공휴일에도 같은 요금으로 방문합니다. (야간 6–10시 +S$50)' },
+      { title: '📅 맞춤 일정 조율 방문', desc: '원하시는 날짜와 시간대를 조율해 정시에 방문합니다. (야간 6–10시 +S$50)' },
       { title: '🔍 체크리스트로 확인', desc: '구역별 세부 청소 내역을 기준으로 마무리하고, 전후 사진과 재청소 보증을 드립니다.' }
     ],
 
     faqTitle: '자주 묻는 질문',
     faqs: [
       { q: '요금에 무엇이 포함되나요?', a: '출장·장비·약품과 블링 풀패키지(W500 + 고온 스팀 + 창틀), 주방·욕실·거실/침실·안쪽 창문/창틀 청소가 모두 포함된 올인 요금입니다. 현장 추가금은 없습니다.' },
-      { q: '주말이나 공휴일은 더 비싼가요?', a: '아니요. 주말·공휴일 할증은 없습니다. 저녁 6–10시 시간대만 +S$50이 적용됩니다.' },
-      { q: '커튼은 어떻게 청소하나요?', a: '커튼을 떼지 않고 걸어둔 채 현장에서 고온 스팀합니다. 일반 창문형(높이 ~1.8m) S$25/장, 풀사이즈(~3.0m) S$35/장이며, 홈클리닝과 함께 묶으면 15% 할인되어 S$21 / S$30입니다. 층고 3m를 넘는 하이실링·복층은 사진 확인 후 별도 견적입니다.' },
+      { q: '원하는 날짜에 방문할 수 있나요?', a: '네. 원하시는 날짜와 시간대(오전 8–12시, 오후 1–5시, 저녁 6–10시)를 조율해 방문합니다. 저녁 6–10시는 +S$50이 적용됩니다.' },
+      { q: '커튼은 어떻게 청소하나요?', a: '커튼을 떼지 않고 걸어둔 채 현장에서 고온 스팀합니다. 단독 진행 시 일반 창문형(높이 ~1.8m) S$20/장, 풀사이즈(~3.0m) S$30/장이며 최소 S$100부터입니다. 홈클리닝과 함께 묶으면 일반 S$15/장, 풀사이즈 S$25/장(약 17~25% 할인)입니다. 층고 3m를 넘는 하이실링·복층은 사진 확인 후 별도 견적입니다.' },
       { q: '소파나 매트리스도 맡길 수 있나요?', a: '네. 패브릭 소파·카펫·러그·매트리스의 스팀·추출 케어를 업홀스터리 번들(+S$150)로 함께 진행합니다. 가죽 소파는 소재 손상·변색 위험으로 진행하지 않습니다.' },
       { q: '에어컨 청소도 해주시나요?', a: '실내기 외부 커버와 송풍구 먼지 제거는 기본 포함입니다. 화학세척·분해 정비는 전문 장비가 필요한 별도 서비스라 이번 요금에 포함되지 않습니다.' },
       { q: '정식 오픈 전인데 미리 예약할 수 있나요?', a: '네, 2027년 1월 오픈 일정에 맞춰 사전 상담과 예약을 받고 있습니다. 전화 또는 WhatsApp(8793 2404)으로 문의해 주세요.' }
@@ -1438,19 +1457,20 @@ const I18N = {
     buildMsg: (c) => [
       '안녕하세요, K Bling Bling 견적 문의드립니다.',
       `• 공간 크기: ${c.space} — 올인 기본 S$${c.base}${c.plus ? '~' : ''}`,
-      `• 추가 옵션: ${c.addons || '없음'}`,
+      c.addons ? `• 추가 옵션: ${c.addons}` : '',
+      c.curtainLine || '',
       `• 희망 일시: ${c.date} · ${c.time}`,
       `• 예상 견적: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
       `• ${c.incl}`,
       '가능한 일정 확인 부탁드립니다.'
-    ].join('\n')
+    ].filter(Boolean).join('\n')
   },
 
   en: {
     heroBadge: '✨ Singapore HDB & Condo Specialist · Grand Opening Jan 2027',
     heroTitle: 'Cleanliness with Sincere Care',
     heroDesc: 'Transparent all-inclusive pricing with no hidden fees. Travel, equipment, chemicals and the Bling Full Package (W500 + high-temp steam + window tracks) are all in one price — with Korean attention to the corners you never see.',
-    heroPoints: ['All-inclusive, no hidden fees', 'Bling Full Package included', 'No weekend or holiday surcharge'],
+    heroPoints: ['All-inclusive, no hidden fees', 'Bling Full Package included', 'Before/After Photos · Re-clean'],
     heroFromLabel: 'All-in from',
     heroCta: 'Get an Instant Quote',
 
@@ -1464,7 +1484,7 @@ const I18N = {
       { name: 'Landed · Penthouse', bath: 'Detached · double-storey', price: 'from S$850' }
     ],
     priceNote: '<strong>Included in every price</strong> Travel · equipment · chemicals · Bling Full Package (W500 + high-temp steam + window tracks) · detailed room-by-room checklist · before/after photos · re-clean guarantee',
-    priceNote2: 'Evening 6–10pm +S$50 · no weekend or public-holiday surcharge · Landed & penthouse confirmed free after photos',
+    priceNote2: 'Evening 6–10pm +S$50 · Landed & penthouse confirmed free after photos',
 
     svcTitle: 'Our Services',
     svcSub: 'Every service below is included in the all-in price',
@@ -1472,7 +1492,7 @@ const I18N = {
       { id: 'movein', icon: '🏠', name: 'Move-in Cleaning', desc: 'Thorough dust and residue removal before you move in, so your new home is ready from day one.' },
       { id: 'moveout', icon: '📦', name: 'Move-out & Handover', desc: 'Cleaned to handover standard, including kitchens, bathrooms and cabinet interiors.' },
       { id: 'deep', icon: '🧹', name: 'Deep Cleaning', desc: 'Fabric sofa (leather excluded), carpet, mattress and high-temp steam care for a lived-in home.' },
-      { id: 'curtain', icon: '🪟', name: 'Curtain Cleaning', desc: 'On-site high-temp steam without taking curtains down. Standard (~1.8m) S$25 · Full-size (~3.0m) S$35 per panel, 15% off when bundled with home cleaning (S$21 / S$30).' },
+      { id: 'curtain', icon: '🪟', name: 'Curtain Cleaning', desc: 'On-site high-temp steam without taking curtains down. Standalone: standard (~1.8m) S$20 · full-size (~3.0m) S$30 per panel (S$100 minimum). Bundled with home cleaning: S$15 · S$25 per panel (about 17–25% off). Over 3m quoted separately.' },
       { id: 'aircon', icon: '❄️', name: 'Aircon Care', desc: 'Indoor casing and vent dusting included. Chemical wash and overhaul are handled by aircon specialists on a separate quote.' }
     ],
     handoverTitle: '🛠️ Handover Add-ons (Touch-up · Painting · Floor Care)',
@@ -1489,12 +1509,12 @@ const I18N = {
       { id: 's4', label: '4BR+', price: 550, name: '4BR+ (up to 3 bathrooms)' },
       { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
     ],
-    spaceNote: '<b>Bling Full Package (W500 + high-temp steam + window tracks) included</b> · no weekend or holiday surcharge · no on-site extras',
+    spaceNote: '<b>Bling Full Package (W500 + high-temp steam + window tracks) included</b> · no on-site extras · evening 6–10pm +S$50',
 
     lblAddons: '2. Optional Add-ons',
     addons: [
       { id: 'upholstery', name: '🛋️ Deep Cleaning Upholstery Bundle', sub: 'Fabric sofa · mattress · rug steam + extraction (leather excluded)', price: 150 },
-      { id: 'curtain', name: '🪟 Curtain On-Site Steam (15% bundle discount)', sub: 'Standard ~1.8m S$21/panel · Full-size ~3.0m S$30/panel · based on 6 panels · over 3m quoted separately', price: 150 },
+      { id: 'curtain', name: '🪟 Curtain On-Site Steam Add-on', sub: 'Bundled with home cleaning: standard ~1.8m S$15/panel · full-size ~3.0m S$25/panel · over 3m quoted separately', price: 0, unit: true, priceLabel: 'S$15–25/pc' },
       { id: 'fridgeoven', name: '❄️ Fridge & Oven Interior', sub: 'Grease removal & detachable shelf wash', price: 50 }
     ],
 
@@ -1510,7 +1530,7 @@ const I18N = {
       { id: 'eve', label: '🌙 6pm – 10pm', val: '6:00 PM - 10:00 PM (+S$50)', evening: true }
     ],
     eveningFee: 50,
-    timeNote: '※ The evening 6–10pm slot adds +S$50, already included in the estimate. No weekend or public-holiday surcharge.',
+    timeNote: '※ The evening 6–10pm slot adds +S$50, already included in the estimate.',
 
     estSub: 'Estimated Quote (all-in base + options)',
     estNormal: 'Travel, equipment, chemicals and full package included · no on-site extras',
@@ -1518,8 +1538,10 @@ const I18N = {
     copyHint: 'Long-press the text above to copy, or tap below to send it directly via WhatsApp.',
     waBtn: '💬 Send Quote via WhatsApp',
     stickyWa: '💬 WhatsApp Quote',
-    inclLine: 'Bling Full Package (W500 + high-temp steam + window tracks) included · no weekend or holiday surcharge',
+    inclLine: 'Bling Full Package (W500 + high-temp steam + window tracks) included · no on-site extras',
     noOption: 'None',
+    curtainTag: ' + Curtains (S$15–25/pc)',
+    curtainLine: '• Curtain on-site steam add-on (bundled rate: standard ~1.8m S$15/panel · full-size ~3.0m S$25/panel, panel count confirmed from window photos · over 3m quoted separately)',
     askAvail: 'Please let me know your availability!',
 
     chkTitle: 'Detailed Cleaning Checklist',
@@ -1589,15 +1611,15 @@ const I18N = {
     promises: [
       { title: '➕ All-In, No Hidden Fees', desc: 'Travel, equipment, chemicals and the full package in one price. Nothing is added on the day.' },
       { title: '🪟 Full Package Included', desc: 'W500, high-temp steam and window-track care come with every tier as standard.' },
-      { title: '📅 No Weekend Surcharge', desc: 'Same price on Saturdays, Sundays and public holidays. (Evening 6–10pm +S$50.)' },
+      { title: '📅 Scheduled Around You', desc: 'We agree the date and time slot that suits you and arrive on time. (Evening 6–10pm +S$50.)' },
       { title: '🔍 Checked Against a Checklist', desc: 'Finished against our room-by-room list, with before/after photos and a re-clean guarantee.' }
     ],
 
     faqTitle: 'Frequently Asked Questions',
     faqs: [
       { q: 'What is included in the price?', a: 'Travel, equipment, chemicals and the Bling Full Package (W500 + high-temp steam + window tracks), plus kitchen, bathroom, living/bedroom and interior window/track cleaning — all in one all-in price. Nothing is added on the day.' },
-      { q: 'Is it more expensive on weekends or public holidays?', a: 'No. There is no weekend or public-holiday surcharge. Only the evening 6–10pm slot adds +S$50.' },
-      { q: 'How is curtain cleaning done?', a: 'Curtains stay hanging and are steamed on site. Standard windows (up to ~1.8m) S$25 per panel, full-size (up to ~3.0m) S$35 per panel — 15% off when bundled with home cleaning (S$21 / S$30). Anything above 3m, or double-height ceilings, is quoted after photos.' },
+      { q: 'Can you come on the date I want?', a: 'Yes. We agree the date and the time slot that suits you — 8–12am, 1–5pm or 6–10pm — and arrive on time. The evening 6–10pm slot adds +S$50.' },
+      { q: 'How is curtain cleaning done?', a: 'Curtains stay hanging and are steamed on site. On its own: standard windows (up to ~1.8m) S$20 per panel and full-size (up to ~3.0m) S$30 per panel, from a S$100 minimum. Bundled with home cleaning: S$15 per standard panel and S$25 per full-size panel (about 17–25% off). Anything above 3m, or double-height ceilings, is quoted after photos.' },
       { q: 'Can you clean my sofa or mattress?', a: 'Yes. Fabric sofa, carpet, rug and mattress steam/extraction care is available as the upholstery bundle (+S$150). Leather sofas are not treated because of damage and discolouration risk.' },
       { q: 'Do you clean aircons?', a: 'Dusting of the indoor casing and vents is included. Chemical wash and overhaul need specialist equipment and are not part of this price.' },
       { q: 'Can I book before the official opening?', a: 'Yes — advance enquiries and bookings for the January 2027 opening are open now via call or WhatsApp (8793 2404).' }
@@ -1606,12 +1628,13 @@ const I18N = {
     buildMsg: (c) => [
       "Hi K Bling Bling, I'd like a cleaning quote:",
       `• Property: ${c.space} — all-in base S$${c.base}${c.plus ? '~' : ''}`,
-      `• Add-ons: ${c.addons || 'None'}`,
+      c.addons ? `• Add-ons: ${c.addons}` : '',
+      c.curtainLine || '',
       `• Preferred Date & Time: ${c.date} · ${c.time}`,
       `• Estimated Quote: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
       `• ${c.incl}`,
       'Please let me know your availability!'
-    ].join('\n')
+    ].filter(Boolean).join('\n')
   }
 };
 
@@ -1691,7 +1714,7 @@ function render() {
   document.getElementById('addonOptions').innerHTML = t.addons.map(a => `
     <button type="button" class="addon-check ${state.addonIds.includes(a.id) ? 'active' : ''}" data-addon="${a.id}">
       <div><strong>${a.name}</strong><small>${a.sub}</small></div>
-      <span class="addon-price">+S$${a.price}</span>
+      <span class="addon-price${a.unit ? ' unit' : ''}">${a.priceLabel || '+S$' + a.price}</span>
     </button>
   `).join('');
 
@@ -1741,7 +1764,9 @@ function render() {
   const base = spaceObj.price;
   const plus = !!spaceObj.from;
   const selAddons = t.addons.filter(a => state.addonIds.includes(a.id));
-  const addonSum = selAddons.reduce((sum, a) => sum + a.price, 0);
+  const curtainSel = state.addonIds.includes('curtain');
+  const fixedAddons = selAddons.filter(a => a.id !== 'curtain');
+  const addonSum = fixedAddons.reduce((sum, a) => sum + a.price, 0);
   const timeObj = t.times.find(tm => tm.id === state.timeId) || t.times[0];
   const eveFee = timeObj.evening ? t.eveningFee : 0;
   const total = base + addonSum + eveFee;
@@ -1751,13 +1776,14 @@ function render() {
   noteEl.textContent = t.timeNote;
 
   document.getElementById('estSub').textContent = t.estSub;
-  document.getElementById('estTotal').textContent = `SGD ${total}${plus ? '+' : ''}`;
+  document.getElementById('estTotal').innerHTML = `SGD ${total}${plus ? '+' : ''}${curtainSel ? `<span class="est-extra">${t.curtainTag}</span>` : ''}`;
   document.getElementById('estNote').textContent = plus ? t.estLanded : t.estNormal;
 
   const [y, m, d] = state.date.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   const dateStr = t.dateFmt(y, m, d, t.dows[dt.getDay()]);
-  const addonText = selAddons.map(a => `${a.name.replace(/^[^\s]+\s/, '')} (+S$${a.price})`).join(', ');
+  const addonText = fixedAddons.map(a => `${a.name.replace(/^[^\s]+\s/, '')} (+S$${a.price})`).join(', ');
+  const addonsLine = addonText || (curtainSel ? '' : t.noOption);
   const breakdownParts = [];
   if (addonSum) breakdownParts.push(`${state.lang === 'ko' ? '옵션' : 'add-ons'} ${addonSum}`);
   if (eveFee) breakdownParts.push(`${state.lang === 'ko' ? '야간' : 'evening'} ${eveFee}`);
@@ -1769,7 +1795,8 @@ function render() {
     space: spaceObj.name,
     base,
     plus,
-    addons: addonText,
+    addons: addonsLine,
+    curtainLine: curtainSel ? t.curtainLine : '',
     date: dateStr,
     time: timeObj.val,
     total,
