@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-wide>
+<html lang="ko" data-wide>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -32,6 +32,9 @@
     --muted: #6F6A5F;
     --line: rgba(184, 146, 74, 0.22);
     --line-strong: rgba(184, 146, 74, 0.42);
+    --warn: #8E4F3A;
+    --warn-line: rgba(154, 91, 69, 0.26);
+    --warn-tint: rgba(168, 91, 65, 0.06);
     --shadow: 0 22px 48px -30px rgba(58, 44, 20, 0.42), 0 1px 2px rgba(58, 44, 20, 0.05);
     --shadow-soft: 0 12px 28px -22px rgba(58, 44, 20, 0.45);
     --radius: 16px;
@@ -64,6 +67,9 @@
       --muted: #A79E8E;
       --line: rgba(217, 184, 114, 0.20);
       --line-strong: rgba(217, 184, 114, 0.38);
+      --warn: #E0A98F;
+      --warn-line: rgba(200, 140, 110, 0.30);
+      --warn-tint: rgba(168, 91, 65, 0.14);
       --shadow: 0 22px 48px -30px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.4);
       --shadow-soft: 0 12px 28px -22px rgba(0, 0, 0, 0.8);
       --navy: #F2EADB;
@@ -98,6 +104,7 @@
   .brand-text strong,
   .cal-head strong,
   .addon-price,
+  .pr-val,
   .est-banner strong {
     font-variant-numeric: lining-nums;
     font-feature-settings: "lnum" 1;
@@ -279,32 +286,51 @@
     z-index: 1;
   }
   .hero p {
-    margin: 0 0 24px;
+    margin: 0 0 18px;
     font-size: 14px;
     line-height: 1.8;
     color: rgba(248, 242, 230, 0.76);
-    max-width: 600px;
+    max-width: 620px;
     position: relative;
     z-index: 1;
   }
-  .hero-tags {
+  .hero-points {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 26px;
+    margin: 0 0 14px;
     position: relative;
     z-index: 1;
   }
-  .hero-tags span {
-    font-size: 10px;
-    font-weight: 500;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    padding: 6px 13px;
+  .hero-points span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 7px 13px;
     border-radius: 999px;
-    background: transparent;
-    border: 1px solid rgba(217, 184, 114, 0.30);
-    color: rgba(233, 214, 174, 0.92);
+    background: rgba(233, 214, 174, 0.07);
+    border: 1px solid rgba(217, 184, 114, 0.32);
+    color: rgba(233, 214, 174, 0.95);
+  }
+  .hero-from {
+    margin: 0 0 24px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    position: relative;
+    z-index: 1;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(233, 214, 174, 0.62);
+  }
+  .hero-from b {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gold-pale);
+    text-transform: none;
   }
   .hero-actions {
     display: flex;
@@ -379,6 +405,65 @@
     color: var(--muted);
   }
 
+  /* ---------- All-in price table ---------- */
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 15px 20px;
+    border-top: 1px solid var(--line);
+  }
+  .price-row:first-child { border-top: none; }
+  .pr-name {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .pr-bath {
+    display: block;
+    margin-top: 1px;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+  .pr-val {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gold-deep);
+    white-space: nowrap;
+  }
+  .price-note {
+    padding: 15px 20px;
+    background: var(--surface-soft);
+    border-top: 1px solid var(--line);
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .price-note strong { color: var(--ink); font-weight: 600; }
+  .price-note em {
+    font-style: normal;
+    display: block;
+    margin-top: 4px;
+    color: var(--gold-deep);
+    font-weight: 500;
+  }
+
   /* ---------- Services ---------- */
   .services-grid {
     display: grid;
@@ -391,27 +476,9 @@
     border-radius: 18px;
     padding: 20px 18px;
     box-shadow: var(--shadow-soft);
-    cursor: pointer;
     text-align: left;
-    font-family: var(--sans);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     position: relative;
     overflow: hidden;
-  }
-  .svc-card:hover { border-color: var(--line-strong); }
-  .svc-card.selected {
-    border-color: var(--gold);
-    background: var(--surface-soft);
-    box-shadow: 0 0 0 1px var(--gold) inset, var(--shadow-soft);
-  }
-  .svc-card.selected::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background: linear-gradient(90deg, rgba(184, 146, 74, 0), var(--gold-mid), rgba(184, 146, 74, 0));
   }
   .svc-icon {
     width: 44px;
@@ -532,6 +599,10 @@
     cursor: pointer;
     transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease;
   }
+  .chip .cp {
+    font-weight: 700;
+    color: var(--gold-deep);
+  }
   .chip:hover { border-color: var(--line-strong); }
   .chip.active {
     background: linear-gradient(140deg, #29342D 0%, #1A221E 100%);
@@ -539,17 +610,30 @@
     color: var(--gold-pale);
     box-shadow: 0 6px 16px -10px rgba(26, 34, 30, 0.8);
   }
+  .chip.active .cp { color: var(--gold-pale); }
   .chip.evening.active {
     background: linear-gradient(135deg, #E4CB95 0%, #C9A660 60%, #B8924A 100%);
     border-color: var(--gold);
     color: #1A1A14;
   }
+  .chip.evening.active .cp { color: #1A1A14; }
   @media (prefers-color-scheme: dark) {
     .chip.active {
       background: linear-gradient(140deg, #E8CD93 0%, #C9A660 100%);
       border-color: var(--gold);
       color: #1A1713;
     }
+    .chip.active .cp { color: #1A1713; }
+  }
+  .space-note {
+    margin-top: 11px;
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .space-note b {
+    color: var(--gold-deep);
+    font-weight: 600;
   }
 
   .addon-check {
@@ -674,12 +758,6 @@
   }
   .cal-day.empty { cursor: default; }
   .cal-day.empty:hover { background: transparent; }
-  .quote-hint {
-    margin-top: 10px;
-    font-size: 11.5px;
-    line-height: 1.6;
-    color: var(--muted);
-  }
   .time-note {
     margin-top: 8px;
     font-size: 11.5px;
@@ -747,6 +825,12 @@
     flex-wrap: wrap;
     gap: 10px;
   }
+  .quote-hint {
+    margin-top: 10px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
   .btn-teal {
     background: linear-gradient(135deg, #E4CB95 0%, #C9A660 50%, #B8924A 100%);
     color: #1A1A14;
@@ -759,6 +843,171 @@
     background: transparent;
     border: 1px solid var(--line-strong);
     color: var(--ink);
+  }
+
+  /* ---------- Checklist ---------- */
+  .chk-tools {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 9px;
+  }
+  .chk-toggle {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.18s ease, color 0.18s ease;
+  }
+  .chk-toggle:hover { border-color: var(--line-strong); color: var(--ink); }
+  .chk-list { display: grid; gap: 10px; }
+  .chk {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 0;
+    margin: 0;
+    box-shadow: var(--shadow-soft);
+    overflow: hidden;
+    transition: border-color 0.18s ease;
+  }
+  .chk[open] { border-color: var(--line-strong); }
+  .chk summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 17px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--ink);
+    cursor: pointer;
+    list-style: none;
+  }
+  .chk summary::-webkit-details-marker { display: none; }
+  .chk summary::after {
+    content: "+";
+    flex: 0 0 auto;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--gold-deep);
+    line-height: 1;
+    order: 3;
+  }
+  .chk[open] summary::after { content: "–"; }
+  .chk-icon {
+    order: 0;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    border-radius: 10px;
+    background: linear-gradient(140deg, rgba(217, 184, 114, 0.20) 0%, rgba(184, 146, 74, 0.05) 100%);
+    border: 1px solid rgba(184, 146, 74, 0.26);
+  }
+  .chk-name {
+    order: 1;
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    line-height: 1.35;
+  }
+  .chk-name em {
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .chk-count {
+    order: 2;
+    flex: 0 0 auto;
+    font-family: var(--serif);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--gold-deep);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 9px;
+  }
+  .chk-items {
+    margin: 0;
+    padding: 2px 18px 17px 18px;
+    list-style: none;
+    display: grid;
+    gap: 7px;
+    border-top: 1px solid var(--line);
+    padding-top: 14px;
+  }
+  .chk-items li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .chk-items li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 8px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold-mid);
+  }
+
+  /* ---------- Exclusions ---------- */
+  .excl {
+    margin-top: 14px;
+    border: 1px solid var(--warn-line);
+    background: var(--warn-tint);
+    border-radius: 18px;
+    padding: 17px 19px;
+  }
+  .excl h3 {
+    margin: 0 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--warn);
+  }
+  .excl ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 9px;
+  }
+  .excl li {
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .excl li strong {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1px;
   }
 
   /* ---------- Promise ---------- */
@@ -875,6 +1124,11 @@
     .hero { padding: 34px 20px 28px; }
     .quote-card { padding: 22px 16px; }
     .sticky-inner .btn { font-size: 11.8px; }
+    .est-banner { padding: 16px; }
+    .est-banner strong { font-size: 24px; }
+    .price-row { padding: 13px 16px; }
+    .pr-name { font-size: 15px; }
+    .pr-val { font-size: 17px; }
   }
 </style>
 </head>
@@ -909,15 +1163,20 @@
     <div class="hero-badge" id="t_heroBadge"></div>
     <h1 id="t_heroTitle"></h1>
     <p id="t_heroDesc"></p>
-    <div class="hero-tags">
-      <span>Professional</span>
-      <span>Thorough</span>
-      <span>Reliable</span>
-    </div>
+    <div class="hero-points" id="heroPoints"></div>
+    <div class="hero-from"><span id="t_heroFromLabel"></span> <b id="t_heroFrom">S$280</b></div>
     <div class="hero-actions">
       <a href="#quote" class="btn btn-gold" id="t_heroCta"></a>
       <a href="tel:+6587932404" class="btn btn-ghost">📞 8793 2404</a>
     </div>
+  </section>
+
+  <section id="price">
+    <div class="sec-head">
+      <h2 id="t_priceTitle"></h2>
+      <span id="t_priceSub"></span>
+    </div>
+    <div class="price-card" id="priceCard"></div>
   </section>
 
   <section id="services">
@@ -943,6 +1202,7 @@
     <div class="quote-card">
       <span class="field-label" id="t_lblSpace"></span>
       <div class="chip-row" data-group="space" id="spaceRow"></div>
+      <div class="space-note" id="spaceNote"></div>
 
       <span class="field-label" id="t_lblAddons"></span>
       <div id="addonOptions"></div>
@@ -961,15 +1221,12 @@
       <div class="chip-row" data-group="timeSlot" id="timeRow"></div>
       <div class="time-note" id="timeNote" style="display:none;"></div>
 
-      <span class="field-label" id="t_lblHandover"></span>
-      <div class="chip-row" data-group="handover" id="handoverRow"></div>
-
       <div class="est-banner">
         <div>
           <small id="estSub"></small>
           <span class="est-note" id="estNote"></span>
         </div>
-        <strong id="estTotal">SGD 240</strong>
+        <strong id="estTotal">SGD 450</strong>
       </div>
 
       <div class="quote-preview" id="quotePreview"></div>
@@ -978,6 +1235,21 @@
       <div class="quote-actions">
         <a id="waLink" href="https://wa.me/6587932404" target="_blank" class="btn btn-teal"></a>
       </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="sec-head">
+      <h2 id="t_chkTitle"></h2>
+      <span id="t_chkSub"></span>
+    </div>
+    <div class="chk-tools">
+      <button type="button" class="chk-toggle" id="chkToggle"></button>
+    </div>
+    <div class="chk-list" id="chkList"></div>
+    <div class="excl">
+      <h3 id="t_exclTitle"></h3>
+      <ul id="exclList"></ul>
     </div>
   </section>
 
@@ -1009,155 +1281,346 @@ const I18N = {
   ko: {
     heroBadge: '✨ 싱가포르 HDB · 콘도 주거 전문 · 2027년 1월 오픈',
     heroTitle: '깨끗함에 정성을 더하다',
-    heroDesc: '내 집처럼 정성을 다해, 보이지 않는 곳까지 꼼꼼하고 깨끗하게 마무리하겠습니다. 한국식 세심함과 체계적인 관리로 믿고 맡길 수 있는 홈클리닝 서비스입니다.',
-    heroCta: '간편 견적 문의하기',
+    heroDesc: '추가금 없는 올인클루시브 정찰제. 출장·장비·약품부터 블링 풀패키지(W500 + 고온 스팀 + 창틀)까지 한 가격에 담았습니다. 보이지 않는 곳까지 한국식 세심함으로 마무리합니다.',
+    heroPoints: ['추가금 없는 올인클루시브', '블링 풀패키지 기본 포함', '주말·공휴일 할증 없음'],
+    heroFromLabel: '올인 요금',
+    heroCta: '1분 간편 견적',
+
+    priceTitle: '올인 요금표',
+    priceSub: '침실 수 기준 · 추가금 없는 정찰제',
+    priceRows: [
+      { name: 'Studio · 1BR', bath: '욕실 1', price: 'S$280' },
+      { name: '2BR', bath: '욕실 2개 이하', price: 'S$350' },
+      { name: '3BR', bath: '욕실 2개 이하', price: 'S$450' },
+      { name: '4BR+', bath: '욕실 3개 이하', price: 'S$550' },
+      { name: 'Landed · Penthouse', bath: '단독 · 복층', price: 'from S$850' }
+    ],
+    priceNote: '<strong>모든 요금에 포함</strong> 출장 · 장비 · 약품 · 블링 풀패키지(W500 + 고온 스팀 + 창틀) · 구역별 표준 체크리스트 · 전후 사진 · 재청소 보증',
+    priceNote2: '야간(6–10pm) +S$50 · 주말·공휴일 할증 없음 · 랜디드·펜트하우스는 사진 확인 후 무료 확정 견적',
+
     svcTitle: '제공 서비스',
-    svcSub: '원하시는 항목을 눌러 견적에 담을 수 있어요',
+    svcSub: '모든 서비스가 올인 요금에 포함됩니다',
     services: [
       { id: 'movein', icon: '🏠', name: '입주청소', desc: '새 집 입주 전, 먼지와 잔여 오염을 꼼꼼하게 제거해 바로 생활할 수 있게 준비합니다.' },
-      { id: 'moveout', icon: '📦', name: '이사청소', desc: '퇴실 및 핸드오버 기준에 맞춰 주방·욕실·수납장 내부까지 깔끔하게 정리합니다.' },
-      { id: 'aircon', icon: '❄️', name: '에어컨 청소', desc: '필터·내부 열교환기 세척으로 시원하고 쾌적한 실내 공기를 되찾아 드립니다.' },
-      { id: 'curtain', icon: '🪟', name: '커튼 청소', desc: '생활 먼지와 냄새를 말끔히 케어해 집 안 분위기를 산뜻하게 바꿔드립니다.' },
-      { id: 'deep', icon: '🧹', name: '딥 클리닝', desc: '평소 손이 닿지 않는 틈새와 묵은 때까지 구석구석 집중 케어합니다.' }
+      { id: 'moveout', icon: '📦', name: '이사청소 · 핸드오버', desc: '퇴실 및 핸드오버 기준에 맞춰 주방·욕실·수납장 내부까지 깔끔하게 정리합니다.' },
+      { id: 'deep', icon: '🧹', name: '딥 클리닝', desc: '패브릭 소파(가죽 제외)·카펫·매트리스·고온 스팀 케어까지, 거주 중인 집 전체를 집중 케어합니다.' },
+      { id: 'curtain', icon: '🪟', name: '커튼 청소', desc: '떼지 않고 걸어둔 채 현장 고온 스팀. 일반(~1.8m) S$25 · 풀사이즈(~3.0m) S$35/장, 홈클리닝 묶음 시 15% 할인 S$21 / S$30.' },
+      { id: 'aircon', icon: '❄️', name: '에어컨 케어', desc: '실내기 외부 커버·송풍구 먼지 제거는 기본 포함. 화학세척·분해 정비는 전문 업체 별도 견적입니다.' }
     ],
     handoverTitle: '🛠️ 핸드오버 추가 작업 (보수 · 페인트 · 바닥 외)',
     handoverDesc: '집주인 반환(Handover) 시 필요한 부분 보수 및 맞춤 작업도 함께 상담 가능합니다.',
     handoverTag: '별도 견적 · 추가 비용',
+
     quoteTitle: '1분 간편 견적 문의',
     quoteSub: '선택하시면 예상 요금이 자동 계산됩니다',
-    lblSpace: '1. 공간 크기 (일반 입주·퇴거 기준)',
+    lblSpace: '1. 공간 크기 (침실 수 기준 · 올인클루시브)',
     spaces: [
-      { id: 'hdb3', label: 'HDB 3룸 · $240', price: 240, name: 'HDB 3룸' },
-      { id: 'hdb4', label: 'HDB 4룸 · $290', price: 290, name: 'HDB 4룸' },
-      { id: 'hdb5', label: 'HDB 5룸 · $330', price: 330, name: 'HDB 5룸' },
-      { id: 'condo12', label: '콘도 1~2BR · $260', price: 260, name: '콘도 1~2BR' },
-      { id: 'condo3', label: '콘도 3BR+ · $360', price: 360, name: '콘도 3BR+' },
-      { id: 'landed', label: '랜디드(기본) · $680', price: 680, name: '랜디드 (기본)' }
+      { id: 's1', label: 'Studio · 1BR', price: 280, name: 'Studio · 1BR (욕실 1)' },
+      { id: 's2', label: '2BR', price: 350, name: '2BR (욕실 2개 이하)' },
+      { id: 's3', label: '3BR', price: 450, name: '3BR (욕실 2개 이하)' },
+      { id: 's4', label: '4BR+', price: 550, name: '4BR+ (욕실 3개 이하)' },
+      { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
     ],
-    lblAddons: '2. 추가 옵션 선택',
+    spaceNote: '<b>블링 풀패키지(W500 + 고온 스팀 + 창틀) 기본 포함</b> · 주말·공휴일 할증 없음 · 현장 추가금 없음',
+
+    lblAddons: '2. 추가 옵션 선택 (선택사항)',
     addons: [
-      { id: 'fullpkg', name: '✨ 블링 풀패키지 (W500 + 스팀 + 창틀)', sub: '세입자 추천 · 보증금용 영수증 + 전후 사진 포함', price: 90 },
+      { id: 'upholstery', name: '🛋️ 딥클리닝 업홀스터리 번들', sub: '패브릭 소파 · 매트리스 · 러그 스팀+추출 (가죽 제외)', price: 150 },
+      { id: 'curtain', name: '🪟 커튼 현장 스팀 (15% 묶음 할인)', sub: '일반 ~1.8m S$21/장 · 풀사이즈 ~3.0m S$30/장 · 6장 기준 · 3m 초과 하이실링은 별도 견적', price: 150 },
       { id: 'fridgeoven', name: '❄️ 냉장고·오븐 내부 딥클리닝', sub: '내부 기름때·선반 분리 세척', price: 50 }
     ],
-    lblDate: '3. 희망 날짜 선택 (2027년 1월 오픈)',
+
+    lblDate: '3. 희망 날짜',
     dows: ['일', '월', '화', '수', '목', '금', '토'],
     monthFmt: (y, m) => `${y}년 ${m}월`,
     dateFmt: (y, m, d, dow) => `${y}년 ${m}월 ${d}일 (${dow})`,
+
     lblTime: '4. 희망 시간대',
     times: [
-      { id: 'am', label: '☀️ 오전 8-12', val: '오전 8:00 - 12:00', evening: false },
-      { id: 'pm', label: '🌤️ 오후 1-5', val: '오후 1:00 - 5:00', evening: false },
-      { id: 'eve', label: '🌙 저녁 6-10 (추가금액 발생)', val: '저녁 6:00 - 10:00 (추가금액 발생)', evening: true }
+      { id: 'am', label: '☀️ 오전 8–12', val: '오전 8:00 - 12:00', evening: false },
+      { id: 'pm', label: '🌤️ 오후 1–5', val: '오후 1:00 - 5:00', evening: false },
+      { id: 'eve', label: '🌙 저녁 6–10', val: '저녁 6:00 - 10:00 (+S$50)', evening: true }
     ],
-    timeNote: '※ 저녁 6시~10시 시간대는 야간 추가 비용이 적용됩니다.',
-    lblHandover: '5. 핸드오버 추가 작업 필요 여부',
-    handovers: [
-      { id: 'none', label: '청소만 필요' },
-      { id: 'add', label: '보수·페인트·바닥 등 추가 상담 희망' }
-    ],
-    estSub: '예상 견적 (기본 + 선택 옵션)',
-    estExtra: '야간 또는 핸드오버 추가 작업은 별도 상담 후 확정',
-    estNormal: '선택하신 공간 및 옵션 기준 예상 금액',
+    eveningFee: 50,
+    timeNote: '※ 저녁 6–10시는 야간 할증 +S$50이 예상 견적에 포함됩니다. 주말·공휴일은 할증이 없습니다.',
+
+    estSub: '예상 견적 (올인 기본 + 옵션)',
+    estNormal: '출장·장비·약품·풀패키지 포함 · 현장 추가금 없음',
+    estLanded: '랜디드·펜트하우스는 사진 확인 후 확정되는 최소 금액입니다',
     copyHint: '위 문구를 길게 눌러 복사하거나, 아래 버튼으로 WhatsApp에 바로 채워 보낼 수 있어요.',
     waBtn: '💬 WhatsApp으로 바로 보내기',
     stickyWa: '💬 WhatsApp 견적 문의',
+    inclLine: '블링 풀패키지(W500 + 고온 스팀 + 창틀) 포함 · 주말·공휴일 할증 없음',
+    noOption: '없음',
+    askAvail: '가능한 일정 확인 부탁드립니다.',
+
+    chkTitle: '구역별 세부 청소 내역',
+    chkSub: '체크리스트 기준으로 확인하고 마무리합니다',
+    chkExpand: '모두 펼치기',
+    chkCollapse: '모두 접기',
+    checklist: [
+      { icon: '🍳', name: '주방', alt: 'Kitchen', items: [
+        '후드 외부·하단·조작부 기름때 제거',
+        '후드 금속 기름 필터 분리·탈지 세척 후 재장착',
+        '인덕션·가스대 상판·삼발이·노브 탈지',
+        '싱크볼·배수구·거름망 세척',
+        '수전·수도꼭지 물때·석회 제거 및 광택',
+        '상하부장 내부(비운 경우)·외부·손잡이 닦기',
+        '조리대·백스플래시·벽 타일 탈지',
+        '냉장고·전자레인지·오븐 등 가전 외부 닦기',
+        '주방 바닥 탈지·모서리 청소'
+      ]},
+      { icon: '🛁', name: '화장실 · 욕실', alt: 'Bathrooms', items: [
+        '변기·비데·물탱크 외부 및 뒤쪽 스케일 제거',
+        '세면대·수전·배수구 물때 제거',
+        '거울·욕실 수납장 내·외부 닦기',
+        '샤워부스 유리·문틀 비누때·물때 제거',
+        '샤워기·호스·믹서탭 물때 제거',
+        '벽·바닥 타일 및 줄눈 브러시 세척',
+        '바닥 배수구 트랩 머리카락·오물 제거',
+        '환풍기 커버·벤트 그릴 먼지 제거',
+        '욕실 상부창·문·수건걸이·선반 닦기'
+      ]},
+      { icon: '🛏️', name: '거실 · 침실', alt: 'Living & Bedrooms', items: [
+        '붙박이장·수납장·서랍 내부(비운 경우)·외부 닦기',
+        '옷장·미닫이 슬라이딩 레일 먼지 제거',
+        '방문·문틀·손잡이·문지방 닦기',
+        '스위치·콘센트·조명 스위치 닦기',
+        '조명·실링팬·에어컨 외부 및 송풍구 먼지 제거',
+        '걸레받이·창틀 선반·3m 이하 상부 먼지 제거',
+        '바닥 진공 + 스팀/물걸레 (가구 있던 자리 포함)',
+        'HDB 방공호(폭탄피난처)·창고 바닥·선반 청소'
+      ]},
+      { icon: '🪟', name: '안쪽 창문 · 창틀 · 발코니', alt: 'Interior Windows & Balcony', items: [
+        '실내쪽 유리창 전체 (침실·거실·주방·욕실)',
+        '창틀·창틀 선반·손잡이·잠금장치 닦기',
+        '창살(그릴)·인비저블 그릴 먼지·기름때 제거',
+        '창틀 레일(트랙) 진공·브러시·스팀으로 검은 오물 제거',
+        '슬라이딩·발코니 도어 하단 트랙 오물 제거',
+        '발코니 바닥·유리 난간(안쪽) 닦기',
+        '서비스 야드 바닥·벽 타일·배수구 청소'
+      ]},
+      { icon: '✨', name: '딥클리닝 · 업홀스터리 & 고온 스팀', alt: 'Deep Cleaning & Steam', items: [
+        '패브릭 소파(가죽 제외) 틈새 진공·얼룩 전처리·스팀/추출',
+        '카펫·러그 양면 진공·효소 케어·핫워터 추출',
+        '매트리스 HEPA 진드기 제거·얼룩 처리·고온 드라이 스팀',
+        '침대 프레임·헤드보드·침대 밑 청소',
+        '주방·욕실·바닥 고온 스팀 살균'
+      ]}
+    ],
+    exclTitle: '제외 · 별도 안내',
+    exclusions: [
+      { t: '가죽 소파', d: '소재 손상·변색 위험으로 패브릭(천) 소파만 진행합니다.' },
+      { t: '에어컨 화학세척·분해 정비', d: '실내기 외부 커버·송풍구 먼지 제거만 포함되며, 전문 정비는 별도 견적입니다.' },
+      { t: '층고 3m 초과 커튼', d: '복층·하이실링은 안전 사다리 범위를 넘어 사진 확인 후 별도 견적입니다.' },
+      { t: '고층 바깥쪽 유리 · 공사 잔재', d: '바깥쪽 유리는 안전상 진행하지 않으며, 페인트·시멘트·심한 곰팡이는 별도 견적입니다.' }
+    ],
+
     promiseTitle: 'K Bling Bling의 약속',
     promiseSub: '2027년 1월 정식 오픈',
     promises: [
-      { title: '🔍 보이지 않는 곳까지 꼼꼼하게', desc: '창틀, 후드, 수납장 안쪽, 욕실 실리콘 틈새까지 체크리스트를 기준으로 확인하고 마무리합니다.' },
-      { title: '💬 한국어 · 영어 편한 소통', desc: '세부 요청사항과 핸드오버 기준을 오해 없이 정확하게 전달하고 조율하실 수 있습니다.' },
-      { title: '🤝 투명한 사전 견적 안내', desc: '집 상태와 추가 작업 여부를 미리 확인한 뒤 불필요한 추가 비용 없이 명확하게 안내해 드립니다.' }
+      { title: '➕ 추가금 없는 올인 정찰제', desc: '출장·장비·약품·풀패키지까지 한 가격. 현장에서 금액이 올라가지 않습니다.' },
+      { title: '🪟 블링 풀패키지 기본 포함', desc: 'W500 + 고온 스팀 + 창틀 케어가 모든 요금에 기본으로 들어갑니다.' },
+      { title: '📅 주말·공휴일 할증 없음', desc: '토요일·일요일·공휴일에도 같은 요금으로 방문합니다. (야간 6–10시 +S$50)' },
+      { title: '🔍 체크리스트로 확인', desc: '구역별 세부 청소 내역을 기준으로 마무리하고, 전후 사진과 재청소 보증을 드립니다.' }
     ],
+
     faqTitle: '자주 묻는 질문',
     faqs: [
-      { q: '정식 오픈 전인데 지금 미리 예약·상담할 수 있나요?', a: '네, 2027년 1월 정식 오픈 일정에 맞춰 사전 상담 및 일정 예약을 받고 있습니다. 전화 또는 WhatsApp(8793 2404)으로 편하게 문의해 주세요.' },
-      { q: '핸드오버(퇴실) 청소 시 보수나 페인트 작업도 같이 되나요?', a: '네, 청소와 함께 필요한 보수·페인트·바닥 관리 등 핸드오버 추가 작업도 별도 견적으로 함께 진행해 드립니다.' },
-      { q: '견적은 어떻게 받나요?', a: '주거 형태, 원하시는 청소 항목과 희망 날짜를 선택해 WhatsApp(8793 2404)으로 보내주시면 빠르게 안내해 드립니다.' }
+      { q: '요금에 무엇이 포함되나요?', a: '출장·장비·약품과 블링 풀패키지(W500 + 고온 스팀 + 창틀), 주방·욕실·거실/침실·안쪽 창문/창틀 청소가 모두 포함된 올인 요금입니다. 현장 추가금은 없습니다.' },
+      { q: '주말이나 공휴일은 더 비싼가요?', a: '아니요. 주말·공휴일 할증은 없습니다. 저녁 6–10시 시간대만 +S$50이 적용됩니다.' },
+      { q: '커튼은 어떻게 청소하나요?', a: '커튼을 떼지 않고 걸어둔 채 현장에서 고온 스팀합니다. 일반 창문형(높이 ~1.8m) S$25/장, 풀사이즈(~3.0m) S$35/장이며, 홈클리닝과 함께 묶으면 15% 할인되어 S$21 / S$30입니다. 층고 3m를 넘는 하이실링·복층은 사진 확인 후 별도 견적입니다.' },
+      { q: '소파나 매트리스도 맡길 수 있나요?', a: '네. 패브릭 소파·카펫·러그·매트리스의 스팀·추출 케어를 업홀스터리 번들(+S$150)로 함께 진행합니다. 가죽 소파는 소재 손상·변색 위험으로 진행하지 않습니다.' },
+      { q: '에어컨 청소도 해주시나요?', a: '실내기 외부 커버와 송풍구 먼지 제거는 기본 포함입니다. 화학세척·분해 정비는 전문 장비가 필요한 별도 서비스라 이번 요금에 포함되지 않습니다.' },
+      { q: '정식 오픈 전인데 미리 예약할 수 있나요?', a: '네, 2027년 1월 오픈 일정에 맞춰 사전 상담과 예약을 받고 있습니다. 전화 또는 WhatsApp(8793 2404)으로 문의해 주세요.' }
     ],
-    buildMsg: (s, base, svcs, ads, dt, tm, ho, total, extra) =>
-      `안녕하세요, K Bling Bling 견적 문의드립니다.\n• 공간 크기: ${s} (기본 $${base})\n• 희망 서비스: ${svcs.join(', ') || '미선택'}\n• 추가 옵션: ${ads.join(', ') || '없음'}\n• 희망 일시: ${dt} · ${tm}\n• 핸드오버 작업: ${ho}\n• 예상 견적: SGD ${total}${extra ? '+' : ''}\n가능한 일정 확인 부탁드립니다.`
+
+    buildMsg: (c) => [
+      '안녕하세요, K Bling Bling 견적 문의드립니다.',
+      `• 공간 크기: ${c.space} — 올인 기본 S$${c.base}${c.plus ? '~' : ''}`,
+      `• 추가 옵션: ${c.addons || '없음'}`,
+      `• 희망 일시: ${c.date} · ${c.time}`,
+      `• 예상 견적: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
+      `• ${c.incl}`,
+      '가능한 일정 확인 부탁드립니다.'
+    ].join('\n')
   },
+
   en: {
     heroBadge: '✨ Singapore HDB & Condo Specialist · Grand Opening Jan 2027',
     heroTitle: 'Cleanliness with Sincere Care',
-    heroDesc: 'We care for your home as if it were our own, cleaning even the hidden corners thoroughly. Experience Korean attention to detail and reliable home care in Singapore.',
+    heroDesc: 'Transparent all-inclusive pricing with no hidden fees. Travel, equipment, chemicals and the Bling Full Package (W500 + high-temp steam + window tracks) are all in one price — with Korean attention to the corners you never see.',
+    heroPoints: ['All-inclusive, no hidden fees', 'Bling Full Package included', 'No weekend or holiday surcharge'],
+    heroFromLabel: 'All-in from',
     heroCta: 'Get an Instant Quote',
+
+    priceTitle: 'All-In Price List',
+    priceSub: 'By number of bedrooms · no hidden fees',
+    priceRows: [
+      { name: 'Studio · 1BR', bath: '1 bathroom', price: 'S$280' },
+      { name: '2BR', bath: 'Up to 2 bathrooms', price: 'S$350' },
+      { name: '3BR', bath: 'Up to 2 bathrooms', price: 'S$450' },
+      { name: '4BR+', bath: 'Up to 3 bathrooms', price: 'S$550' },
+      { name: 'Landed · Penthouse', bath: 'Detached · double-storey', price: 'from S$850' }
+    ],
+    priceNote: '<strong>Included in every price</strong> Travel · equipment · chemicals · Bling Full Package (W500 + high-temp steam + window tracks) · detailed room-by-room checklist · before/after photos · re-clean guarantee',
+    priceNote2: 'Evening 6–10pm +S$50 · no weekend or public-holiday surcharge · Landed & penthouse confirmed free after photos',
+
     svcTitle: 'Our Services',
-    svcSub: 'Tap services below to include them in your quote',
+    svcSub: 'Every service below is included in the all-in price',
     services: [
-      { id: 'movein', icon: '🏠', name: 'Move-in Cleaning', desc: 'Thorough dust and residue removal before moving in so your new home feels fresh from day one.' },
-      { id: 'moveout', icon: '📦', name: 'Move-out Cleaning', desc: 'Handover-ready cleaning for kitchens, bathrooms, cabinets, and living spaces.' },
-      { id: 'aircon', icon: '❄️', name: 'Aircon Cleaning', desc: 'Deep filter and coil cleaning for cooler, cleaner indoor air.' },
-      { id: 'curtain', icon: '🪟', name: 'Curtain Cleaning', desc: 'Removes trapped dust and odors to refresh your entire living space.' },
-      { id: 'deep', icon: '🧹', name: 'Deep Cleaning', desc: 'Intensive care for hard-to-reach corners, grout, and stubborn buildup.' }
+      { id: 'movein', icon: '🏠', name: 'Move-in Cleaning', desc: 'Thorough dust and residue removal before you move in, so your new home is ready from day one.' },
+      { id: 'moveout', icon: '📦', name: 'Move-out & Handover', desc: 'Cleaned to handover standard, including kitchens, bathrooms and cabinet interiors.' },
+      { id: 'deep', icon: '🧹', name: 'Deep Cleaning', desc: 'Fabric sofa (leather excluded), carpet, mattress and high-temp steam care for a lived-in home.' },
+      { id: 'curtain', icon: '🪟', name: 'Curtain Cleaning', desc: 'On-site high-temp steam without taking curtains down. Standard (~1.8m) S$25 · Full-size (~3.0m) S$35 per panel, 15% off when bundled with home cleaning (S$21 / S$30).' },
+      { id: 'aircon', icon: '❄️', name: 'Aircon Care', desc: 'Indoor casing and vent dusting included. Chemical wash and overhaul are handled by aircon specialists on a separate quote.' }
     ],
     handoverTitle: '🛠️ Handover Add-ons (Touch-up · Painting · Floor Care)',
     handoverDesc: 'Need minor repairs, touch-up painting, or floor care for your landlord handover? We can quote them together.',
     handoverTag: 'Separate Quote · Add-on',
+
     quoteTitle: '1-Minute Instant Quote',
     quoteSub: 'Select your options to see the estimated total',
-    lblSpace: '1. Property Size (Move-in / Move-out Standard)',
+    lblSpace: '1. Property Size (by bedrooms · all-inclusive)',
     spaces: [
-      { id: 'hdb3', label: 'HDB 3-Room · $240', price: 240, name: 'HDB 3-Room' },
-      { id: 'hdb4', label: 'HDB 4-Room · $290', price: 290, name: 'HDB 4-Room' },
-      { id: 'hdb5', label: 'HDB 5-Room · $330', price: 330, name: 'HDB 5-Room' },
-      { id: 'condo12', label: 'Condo 1–2BR · $260', price: 260, name: 'Condo 1–2BR' },
-      { id: 'condo3', label: 'Condo 3BR+ · $360', price: 360, name: 'Condo 3BR+' },
-      { id: 'landed', label: 'Landed (Base) · $680', price: 680, name: 'Landed (Base)' }
+      { id: 's1', label: 'Studio · 1BR', price: 280, name: 'Studio · 1BR (1 bathroom)' },
+      { id: 's2', label: '2BR', price: 350, name: '2BR (up to 2 bathrooms)' },
+      { id: 's3', label: '3BR', price: 450, name: '3BR (up to 2 bathrooms)' },
+      { id: 's4', label: '4BR+', price: 550, name: '4BR+ (up to 3 bathrooms)' },
+      { id: 's5', label: 'Landed · Penthouse', price: 850, from: true, name: 'Landed · Penthouse' }
     ],
+    spaceNote: '<b>Bling Full Package (W500 + high-temp steam + window tracks) included</b> · no weekend or holiday surcharge · no on-site extras',
+
     lblAddons: '2. Optional Add-ons',
     addons: [
-      { id: 'fullpkg', name: '✨ Bling Full Package (W500 + Steam + Window Tracks)', sub: 'Tenant favorite · Includes deposit receipt + before/after photos', price: 90 },
-      { id: 'fridgeoven', name: '❄️ Fridge & Oven Deep Cleaning', sub: 'Grease removal & detachable shelf wash', price: 50 }
+      { id: 'upholstery', name: '🛋️ Deep Cleaning Upholstery Bundle', sub: 'Fabric sofa · mattress · rug steam + extraction (leather excluded)', price: 150 },
+      { id: 'curtain', name: '🪟 Curtain On-Site Steam (15% bundle discount)', sub: 'Standard ~1.8m S$21/panel · Full-size ~3.0m S$30/panel · based on 6 panels · over 3m quoted separately', price: 150 },
+      { id: 'fridgeoven', name: '❄️ Fridge & Oven Interior', sub: 'Grease removal & detachable shelf wash', price: 50 }
     ],
-    lblDate: '3. Preferred Date (Opening Jan 2027)',
+
+    lblDate: '3. Preferred Date',
     dows: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
     monthFmt: (y, m) => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`,
     dateFmt: (y, m, d, dow) => `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y} (${dow})`,
+
     lblTime: '4. Preferred Time Slot',
     times: [
       { id: 'am', label: '☀️ 8am – 12pm', val: '8:00 AM - 12:00 PM', evening: false },
       { id: 'pm', label: '🌤️ 1pm – 5pm', val: '1:00 PM - 5:00 PM', evening: false },
-      { id: 'eve', label: '🌙 6pm – 10pm (Extra Fee)', val: '6:00 PM - 10:00 PM (Additional charge applies)', evening: true }
+      { id: 'eve', label: '🌙 6pm – 10pm', val: '6:00 PM - 10:00 PM (+S$50)', evening: true }
     ],
-    timeNote: '※ An evening surcharge applies for the 6:00 PM – 10:00 PM slot.',
-    lblHandover: '5. Handover Add-on Works',
-    handovers: [
-      { id: 'none', label: 'Cleaning only' },
-      { id: 'add', label: 'Add-on inquiry (repairs / paint / floor)' }
-    ],
-    estSub: 'Estimated Quote (Base + Add-ons)',
-    estExtra: 'Evening slot or handover add-ons confirmed after review',
-    estNormal: 'Estimated total based on your selections',
-    copyHint: 'Long-press the text above to copy, or tap below to send directly via WhatsApp.',
+    eveningFee: 50,
+    timeNote: '※ The evening 6–10pm slot adds +S$50, already included in the estimate. No weekend or public-holiday surcharge.',
+
+    estSub: 'Estimated Quote (all-in base + options)',
+    estNormal: 'Travel, equipment, chemicals and full package included · no on-site extras',
+    estLanded: 'Landed & penthouse: minimum amount, confirmed after photos',
+    copyHint: 'Long-press the text above to copy, or tap below to send it directly via WhatsApp.',
     waBtn: '💬 Send Quote via WhatsApp',
     stickyWa: '💬 WhatsApp Quote',
-    promiseTitle: 'Our Promise',
-    promiseSub: 'Starting Jan 2027',
-    promises: [
-      { title: '🔍 Thorough Down to Hidden Corners', desc: 'Window tracks, kitchen hoods, cabinet interiors, and bathroom corners checked against our detailed checklist.' },
-      { title: '💬 Clear EN & KR Communication', desc: 'Communicate your handover standards and special requests smoothly in English or Korean.' },
-      { title: '🤝 Transparent Upfront Pricing', desc: 'Clear pricing before work begins with no surprise add-ons.' }
+    inclLine: 'Bling Full Package (W500 + high-temp steam + window tracks) included · no weekend or holiday surcharge',
+    noOption: 'None',
+    askAvail: 'Please let me know your availability!',
+
+    chkTitle: 'Detailed Cleaning Checklist',
+    chkSub: 'Finished and checked against this list',
+    chkExpand: 'Expand all',
+    chkCollapse: 'Collapse all',
+    checklist: [
+      { icon: '🍳', name: 'Kitchen', alt: '주방', items: [
+        'Cooker hood exterior, underside & controls degreased',
+        'Metal grease filter removed, soaked & refitted',
+        'Hob (gas/induction) surface, trivets & knobs degreased',
+        'Sink basin, drain & strainer scrubbed',
+        'Taps descaled, limescale removed & polished',
+        'Upper & lower cabinets inside (if emptied), outside & handles wiped',
+        'Countertops, backsplash & wall tiles degreased',
+        'Appliance exteriors (fridge, microwave, oven) wiped',
+        'Kitchen floor degreased, corners cleaned'
+      ]},
+      { icon: '🛁', name: 'Bathrooms', alt: '화장실 · 욕실', items: [
+        'Toilet, bidet & cistern exterior and rear descaled',
+        'Basin, tap & drain descaled',
+        'Mirror and vanity cabinet inside & outside wiped',
+        'Shower screen, glass door & frame — soap scum and limescale removed',
+        'Shower head, hose & mixer tap descaled',
+        'Wall & floor tiles and grout scrubbed',
+        'Floor trap opened — hair and sludge cleared',
+        'Exhaust fan cover & vent grille dusted',
+        'Bathroom window, door, towel rack & shelves wiped'
+      ]},
+      { icon: '🛏️', name: 'Living & Bedrooms', alt: '거실 · 침실', items: [
+        'Built-in wardrobes & cabinets inside (if emptied), outside & drawers wiped',
+        'Sliding door & wardrobe track rails dusted',
+        'Doors, frames, handles & door stops wiped',
+        'Switches, sockets & plates wiped',
+        'Ceiling lights, fans & aircon casing/vents dusted',
+        'Skirting boards, window sills & high dusting up to 3m',
+        'Floors vacuumed + steam/mop (incl. under former furniture)',
+        'HDB household shelter & store room floor and shelves cleaned'
+      ]},
+      { icon: '🪟', name: 'Interior Windows, Grilles & Balcony', alt: '안쪽 창문 · 창틀 · 발코니', items: [
+        'Interior glass cleaned throughout (bedrooms, living, kitchen, bath)',
+        'Frames, sills, handles & locks wiped',
+        'Window grilles & invisible grille cables dusted and degreased',
+        'Window tracks vacuumed, brushed & steam-cleaned',
+        'Sliding / balcony door bottom tracks cleared',
+        'Balcony floor & glass railing (inside) wiped',
+        'Service yard floor, wall tiles & drain cleaned'
+      ]},
+      { icon: '✨', name: 'Deep Cleaning · Upholstery & Steam', alt: '딥클리닝 · 업홀스터리 & 고온 스팀', items: [
+        'Fabric sofa (leather excluded) — crevice vacuum, stain pre-treatment, steam/extraction',
+        'Carpet & rug — dual-side vacuum, enzyme care, hot-water extraction',
+        'Mattress — HEPA dust-mite removal, stain treatment, high-temp dry steam',
+        'Bed frame, headboard, slats & under-bed cleaned',
+        'Kitchen, bathroom & floors high-temp steam sanitised'
+      ]}
     ],
+    exclTitle: 'Exclusions & Separate Quotes',
+    exclusions: [
+      { t: 'Leather sofa', d: 'We treat fabric sofas only — leather risks damage and discolouration.' },
+      { t: 'Aircon chemical wash & overhaul', d: 'Only indoor casing and vent dusting are included; specialist servicing is quoted separately.' },
+      { t: 'Curtains above 3m', d: 'Double-height and high-ceiling homes exceed safe ladder reach — quoted separately after photos.' },
+      { t: 'High-rise exterior glass & construction residue', d: 'Exterior glass is not done for safety; paint, cement and heavy mould are quoted separately.' }
+    ],
+
+    promiseTitle: 'Our Promise',
+    promiseSub: 'Grand opening Jan 2027',
+    promises: [
+      { title: '➕ All-In, No Hidden Fees', desc: 'Travel, equipment, chemicals and the full package in one price. Nothing is added on the day.' },
+      { title: '🪟 Full Package Included', desc: 'W500, high-temp steam and window-track care come with every tier as standard.' },
+      { title: '📅 No Weekend Surcharge', desc: 'Same price on Saturdays, Sundays and public holidays. (Evening 6–10pm +S$50.)' },
+      { title: '🔍 Checked Against a Checklist', desc: 'Finished against our room-by-room list, with before/after photos and a re-clean guarantee.' }
+    ],
+
     faqTitle: 'Frequently Asked Questions',
     faqs: [
-      { q: 'Can I book in advance before January 2027?', a: 'Yes! Advance inquiries and slot reservations for Jan 2027 onwards are open now via Call or WhatsApp (8793 2404).' },
-      { q: 'Do you also handle handover repairs or touch-up painting?', a: 'Yes, we offer handover add-ons such as minor repairs, painting, and floor care with a separate quote.' },
-      { q: 'How do I get a confirmed quote?', a: 'Select your property size, services, and preferred date above, then send it directly to our WhatsApp (8793 2404).' }
+      { q: 'What is included in the price?', a: 'Travel, equipment, chemicals and the Bling Full Package (W500 + high-temp steam + window tracks), plus kitchen, bathroom, living/bedroom and interior window/track cleaning — all in one all-in price. Nothing is added on the day.' },
+      { q: 'Is it more expensive on weekends or public holidays?', a: 'No. There is no weekend or public-holiday surcharge. Only the evening 6–10pm slot adds +S$50.' },
+      { q: 'How is curtain cleaning done?', a: 'Curtains stay hanging and are steamed on site. Standard windows (up to ~1.8m) S$25 per panel, full-size (up to ~3.0m) S$35 per panel — 15% off when bundled with home cleaning (S$21 / S$30). Anything above 3m, or double-height ceilings, is quoted after photos.' },
+      { q: 'Can you clean my sofa or mattress?', a: 'Yes. Fabric sofa, carpet, rug and mattress steam/extraction care is available as the upholstery bundle (+S$150). Leather sofas are not treated because of damage and discolouration risk.' },
+      { q: 'Do you clean aircons?', a: 'Dusting of the indoor casing and vents is included. Chemical wash and overhaul need specialist equipment and are not part of this price.' },
+      { q: 'Can I book before the official opening?', a: 'Yes — advance enquiries and bookings for the January 2027 opening are open now via call or WhatsApp (8793 2404).' }
     ],
-    buildMsg: (s, base, svcs, ads, dt, tm, ho, total, extra) =>
-      `Hi K Bling Bling, I'd like a cleaning quote:\n• Property: ${s} (Base $${base})\n• Services: ${svcs.join(', ') || 'None selected'}\n• Add-ons: ${ads.join(', ') || 'None'}\n• Preferred Date & Time: ${dt} · ${tm}\n• Handover Works: ${ho}\n• Estimated Quote: SGD ${total}${extra ? '+' : ''}\nPlease let me know your availability!`
+
+    buildMsg: (c) => [
+      "Hi K Bling Bling, I'd like a cleaning quote:",
+      `• Property: ${c.space} — all-in base S$${c.base}${c.plus ? '~' : ''}`,
+      `• Add-ons: ${c.addons || 'None'}`,
+      `• Preferred Date & Time: ${c.date} · ${c.time}`,
+      `• Estimated Quote: SGD ${c.total}${c.plus ? '+' : ''}${c.breakdown}`,
+      `• ${c.incl}`,
+      'Please let me know your availability!'
+    ].join('\n')
   }
 };
 
 const state = {
   lang: localStorage.getItem('kbb_lang') || 'ko',
-  spaceId: localStorage.getItem('kbb_spaceId') || 'hdb3',
-  addonIds: JSON.parse(localStorage.getItem('kbb_addonIds') || '[]'),
-  handoverId: localStorage.getItem('kbb_handoverId') || 'none',
-  timeId: localStorage.getItem('kbb_timeId') || 'am',
-  date: localStorage.getItem('kbb_date') || '2027-01-15',
-  serviceIds: JSON.parse(localStorage.getItem('kbb_serviceIds') || '["movein"]')
+  spaceId: localStorage.getItem('kbb2_spaceId') || 's3',
+  addonIds: JSON.parse(localStorage.getItem('kbb2_addonIds') || '[]'),
+  timeId: localStorage.getItem('kbb2_timeId') || 'am',
+  date: localStorage.getItem('kbb2_date') || '2027-01-15'
 };
 
 let calYear = Number(state.date.split('-')[0]) || 2027;
@@ -1171,7 +1634,11 @@ function render() {
   document.getElementById('t_heroBadge').textContent = t.heroBadge;
   document.getElementById('t_heroTitle').textContent = t.heroTitle;
   document.getElementById('t_heroDesc').textContent = t.heroDesc;
+  document.getElementById('heroPoints').innerHTML = t.heroPoints.map(p => `<span>${p}</span>`).join('');
+  document.getElementById('t_heroFromLabel').textContent = t.heroFromLabel;
   document.getElementById('t_heroCta').textContent = t.heroCta;
+  document.getElementById('t_priceTitle').textContent = t.priceTitle;
+  document.getElementById('t_priceSub').textContent = t.priceSub;
   document.getElementById('t_svcTitle').textContent = t.svcTitle;
   document.getElementById('t_svcSub').textContent = t.svcSub;
   document.getElementById('t_handoverTitle').textContent = t.handoverTitle;
@@ -1180,42 +1647,73 @@ function render() {
   document.getElementById('t_quoteTitle').textContent = t.quoteTitle;
   document.getElementById('t_quoteSub').textContent = t.quoteSub;
   document.getElementById('t_lblSpace').textContent = t.lblSpace;
+  document.getElementById('spaceNote').innerHTML = t.spaceNote;
   document.getElementById('t_lblAddons').textContent = t.lblAddons;
   document.getElementById('t_lblDate').textContent = t.lblDate;
   document.getElementById('t_lblTime').textContent = t.lblTime;
-  document.getElementById('t_lblHandover').textContent = t.lblHandover;
   document.getElementById('t_copyHint').textContent = t.copyHint;
   document.getElementById('waLink').textContent = t.waBtn;
   document.getElementById('stickyWa').textContent = t.stickyWa;
+  document.getElementById('t_chkTitle').textContent = t.chkTitle;
+  document.getElementById('t_chkSub').textContent = t.chkSub;
+  document.getElementById('t_exclTitle').textContent = t.exclTitle;
   document.getElementById('t_promiseTitle').textContent = t.promiseTitle;
   document.getElementById('t_promiseSub').textContent = t.promiseSub;
   document.getElementById('t_faqTitle').textContent = t.faqTitle;
 
+  document.getElementById('priceCard').innerHTML = t.priceRows.map(r => `
+    <div class="price-row">
+      <div>
+        <span class="pr-name">${r.name}</span>
+        <span class="pr-bath">${r.bath}</span>
+      </div>
+      <span class="pr-val">${r.price}</span>
+    </div>
+  `).join('') + `
+    <div class="price-note">
+      ${t.priceNote}
+      <em>${t.priceNote2}</em>
+    </div>
+  `;
+
   document.getElementById('servicesGrid').innerHTML = t.services.map(s => `
-    <button type="button" class="svc-card ${state.serviceIds.includes(s.id) ? 'selected' : ''}" data-svc="${s.id}">
+    <article class="svc-card">
       <div class="svc-icon">${s.icon}</div>
       <h3>${s.name}</h3>
       <p>${s.desc}</p>
-    </button>
+    </article>
   `).join('');
 
   document.getElementById('spaceRow').innerHTML = t.spaces.map(sp => `
-    <button type="button" class="chip ${state.spaceId === sp.id ? 'active' : ''}" data-space="${sp.id}">${sp.label}</button>
+    <button type="button" class="chip ${state.spaceId === sp.id ? 'active' : ''}" data-space="${sp.id}">${sp.label} <span class="cp">${sp.from ? 'from ' : ''}S$${sp.price}${sp.from ? '' : ''}</span></button>
   `).join('');
 
   document.getElementById('addonOptions').innerHTML = t.addons.map(a => `
     <button type="button" class="addon-check ${state.addonIds.includes(a.id) ? 'active' : ''}" data-addon="${a.id}">
       <div><strong>${a.name}</strong><small>${a.sub}</small></div>
-      <span class="addon-price">+$${a.price}</span>
+      <span class="addon-price">+S$${a.price}</span>
     </button>
   `).join('');
 
   document.getElementById('timeRow').innerHTML = t.times.map(tm => `
-    <button type="button" class="chip ${tm.evening ? 'evening' : ''} ${state.timeId === tm.id ? 'active' : ''}" data-time="${tm.id}">${tm.label}</button>
+    <button type="button" class="chip ${tm.evening ? 'evening' : ''} ${state.timeId === tm.id ? 'active' : ''}" data-time="${tm.id}">${tm.label}${tm.evening ? ' <span class="cp">+S$' + t.eveningFee + '</span>' : ''}</button>
   `).join('');
 
-  document.getElementById('handoverRow').innerHTML = t.handovers.map(h => `
-    <button type="button" class="chip ${state.handoverId === h.id ? 'active' : ''}" data-ho="${h.id}">${h.label}</button>
+  const prevOpen = Array.from(document.querySelectorAll('.chk')).map(d => d.open);
+  document.getElementById('chkList').innerHTML = t.checklist.map((a, i) => `
+    <details class="chk"${(prevOpen.length ? prevOpen[i] : i === 0) ? ' open' : ''}>
+      <summary>
+        <span class="chk-icon">${a.icon}</span>
+        <span class="chk-name">${a.name}<em>${a.alt}</em></span>
+        <span class="chk-count">${a.items.length}</span>
+      </summary>
+      <ul class="chk-items">${a.items.map(it => `<li>${it}</li>`).join('')}</ul>
+    </details>
+  `).join('');
+  document.getElementById('chkToggle').textContent = t.chkExpand;
+
+  document.getElementById('exclList').innerHTML = t.exclusions.map(e => `
+    <li><strong>${e.t}</strong>${e.d}</li>
   `).join('');
 
   document.getElementById('promiseGrid').innerHTML = t.promises.map(p => `
@@ -1239,28 +1737,45 @@ function render() {
   document.getElementById('calGrid').innerHTML = calHtml;
 
   // Totals & WhatsApp message
-  const spaceObj = t.spaces.find(s => s.id === state.spaceId) || t.spaces[0];
+  const spaceObj = t.spaces.find(s => s.id === state.spaceId) || t.spaces[2];
   const base = spaceObj.price;
+  const plus = !!spaceObj.from;
   const selAddons = t.addons.filter(a => state.addonIds.includes(a.id));
-  const total = base + selAddons.reduce((sum, a) => sum + a.price, 0);
+  const addonSum = selAddons.reduce((sum, a) => sum + a.price, 0);
   const timeObj = t.times.find(tm => tm.id === state.timeId) || t.times[0];
-  const hoObj = t.handovers.find(h => h.id === state.handoverId) || t.handovers[0];
-  const hasExtra = timeObj.evening || state.handoverId === 'add';
+  const eveFee = timeObj.evening ? t.eveningFee : 0;
+  const total = base + addonSum + eveFee;
 
   const noteEl = document.getElementById('timeNote');
-  noteEl.style.display = timeObj.evening ? 'block' : 'none';
+  noteEl.style.display = eveFee ? 'block' : 'none';
   noteEl.textContent = t.timeNote;
 
   document.getElementById('estSub').textContent = t.estSub;
-  document.getElementById('estTotal').textContent = `SGD ${total}${hasExtra ? '+' : ''}`;
-  document.getElementById('estNote').textContent = hasExtra ? t.estExtra : t.estNormal;
+  document.getElementById('estTotal').textContent = `SGD ${total}${plus ? '+' : ''}`;
+  document.getElementById('estNote').textContent = plus ? t.estLanded : t.estNormal;
 
   const [y, m, d] = state.date.split('-').map(Number);
   const dt = new Date(y, m - 1, d);
   const dateStr = t.dateFmt(y, m, d, t.dows[dt.getDay()]);
-  const svcNames = t.services.filter(s => state.serviceIds.includes(s.id)).map(s => s.name);
-  const addonNames = selAddons.map(a => a.name.replace(/^[^\s]+\s/, ''));
-  const msg = t.buildMsg(spaceObj.name, base, svcNames, addonNames, dateStr, timeObj.val, hoObj.label, total, hasExtra);
+  const addonText = selAddons.map(a => `${a.name.replace(/^[^\s]+\s/, '')} (+S$${a.price})`).join(', ');
+  const breakdownParts = [];
+  if (addonSum) breakdownParts.push(`옵션 ${addonSum}`);
+  if (eveFee) breakdownParts.push(`${state.lang === 'ko' ? '야간' : 'evening'} ${eveFee}`);
+  const breakdown = breakdownParts.length
+    ? ` (${state.lang === 'ko' ? '기본' : 'base'} ${base} + ${breakdownParts.join(' + ')})`
+    : '';
+
+  const msg = t.buildMsg({
+    space: spaceObj.name,
+    base,
+    plus,
+    addons: addonText,
+    date: dateStr,
+    time: timeObj.val,
+    total,
+    breakdown,
+    incl: t.inclLine
+  });
 
   document.getElementById('quotePreview').textContent = msg;
   const waUrl = `https://wa.me/6587932404?text=${encodeURIComponent(msg)}`;
@@ -1276,22 +1791,11 @@ document.querySelector('.lang-switch').addEventListener('click', e => {
   render();
 });
 
-document.getElementById('servicesGrid').addEventListener('click', e => {
-  const card = e.target.closest('.svc-card');
-  if (!card) return;
-  const id = card.dataset.svc;
-  const idx = state.serviceIds.indexOf(id);
-  if (idx >= 0) state.serviceIds.splice(idx, 1);
-  else state.serviceIds.push(id);
-  localStorage.setItem('kbb_serviceIds', JSON.stringify(state.serviceIds));
-  render();
-});
-
 document.getElementById('spaceRow').addEventListener('click', e => {
   const b = e.target.closest('[data-space]');
   if (!b) return;
   state.spaceId = b.dataset.space;
-  localStorage.setItem('kbb_spaceId', state.spaceId);
+  localStorage.setItem('kbb2_spaceId', state.spaceId);
   render();
 });
 
@@ -1302,7 +1806,7 @@ document.getElementById('addonOptions').addEventListener('click', e => {
   const idx = state.addonIds.indexOf(id);
   if (idx >= 0) state.addonIds.splice(idx, 1);
   else state.addonIds.push(id);
-  localStorage.setItem('kbb_addonIds', JSON.stringify(state.addonIds));
+  localStorage.setItem('kbb2_addonIds', JSON.stringify(state.addonIds));
   render();
 });
 
@@ -1310,15 +1814,7 @@ document.getElementById('timeRow').addEventListener('click', e => {
   const b = e.target.closest('[data-time]');
   if (!b) return;
   state.timeId = b.dataset.time;
-  localStorage.setItem('kbb_timeId', state.timeId);
-  render();
-});
-
-document.getElementById('handoverRow').addEventListener('click', e => {
-  const b = e.target.closest('[data-ho]');
-  if (!b) return;
-  state.handoverId = b.dataset.ho;
-  localStorage.setItem('kbb_handoverId', state.handoverId);
+  localStorage.setItem('kbb2_timeId', state.timeId);
   render();
 });
 
@@ -1336,8 +1832,16 @@ document.getElementById('calGrid').addEventListener('click', e => {
   const b = e.target.closest('.cal-day[data-iso]');
   if (!b) return;
   state.date = b.dataset.iso;
-  localStorage.setItem('kbb_date', state.date);
+  localStorage.setItem('kbb2_date', state.date);
   render();
+});
+
+document.getElementById('chkToggle').addEventListener('click', e => {
+  const T = I18N[state.lang] || I18N.ko;
+  const all = Array.from(document.querySelectorAll('.chk'));
+  const anyClosed = all.some(d => !d.open);
+  all.forEach(d => { d.open = anyClosed; });
+  e.currentTarget.textContent = anyClosed ? T.chkCollapse : T.chkExpand;
 });
 
 render();
