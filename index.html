@@ -1759,7 +1759,7 @@ function render() {
   const dateStr = t.dateFmt(y, m, d, t.dows[dt.getDay()]);
   const addonText = selAddons.map(a => `${a.name.replace(/^[^\s]+\s/, '')} (+S$${a.price})`).join(', ');
   const breakdownParts = [];
-  if (addonSum) breakdownParts.push(`옵션 ${addonSum}`);
+  if (addonSum) breakdownParts.push(`${state.lang === 'ko' ? '옵션' : 'add-ons'} ${addonSum}`);
   if (eveFee) breakdownParts.push(`${state.lang === 'ko' ? '야간' : 'evening'} ${eveFee}`);
   const breakdown = breakdownParts.length
     ? ` (${state.lang === 'ko' ? '기본' : 'base'} ${base} + ${breakdownParts.join(' + ')})`
