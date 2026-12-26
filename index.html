@@ -1148,6 +1148,14 @@
     color: var(--ink);
     margin-bottom: 1px;
   }
+  .excl-foot {
+    margin: 10px 4px 0;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    line-height: 1.65;
+    letter-spacing: 0.005em;
+    color: var(--muted);
+  }
 
   /* ---------- Promise ---------- */
   .promise-grid {
@@ -1392,6 +1400,7 @@
       <h3 id="t_exclTitle"></h3>
       <ul id="exclList"></ul>
     </div>
+    <p class="excl-foot" id="t_exclNote"></p>
   </section>
 
   <section>
@@ -1518,6 +1527,7 @@ const I18N = {
         '상하부장 내부(비운 경우)·외부·손잡이 닦기',
         '조리대·백스플래시·벽 타일 탈지',
         '냉장고·전자레인지·오븐 내부(비운 경우)·외부 닦기',
+        '세탁기·건조기 내부(비운 경우)·외부 닦기',
         '주방 바닥 탈지·모서리 청소'
       ]},
       { icon: '🛁', name: '화장실 · 욕실', alt: 'Bathrooms', items: [
@@ -1536,6 +1546,7 @@ const I18N = {
         '방문·문틀·손잡이·문지방 닦기',
         '스위치·콘센트·조명 스위치 닦기',
         '조명·에어컨 외부 및 송풍구 먼지 제거',
+        '실링팬 (사다리 제공 시)',
         '걸레받이·창틀 선반·3m 이하 상부 먼지 제거',
         '바닥 진공 + 물걸레 청소 (무거운 가구 이동·바닥 스팀 제외)',
         'HDB 방공호(폭탄피난처)·창고 바닥·선반 청소'
@@ -1563,6 +1574,7 @@ const I18N = {
       { t: '층고 3m 초과 커튼', d: '복층·하이실링은 안전 사다리 범위를 넘어 사진 확인 후 별도 견적입니다.' },
       { t: '고층 바깥쪽 유리 · 공사 잔재', d: '바깥쪽 유리는 안전상 진행하지 않으며, 페인트·시멘트·심한 곰팡이는 별도 견적입니다.' }
     ],
+    exclNote: '※ 위 작업 범위는 일반적인 서비스 기준이며, 별도 요청 사항이 있으시면 예약 상담 시 미리 말씀해 주세요.',
 
     promiseTitle: 'K Bling Bling의 약속',
     promiseSub: '2027년 1월 정식 오픈',
@@ -1697,6 +1709,7 @@ const I18N = {
         'Upper & lower cabinets inside (if emptied), outside & handles wiped',
         'Countertops, backsplash & wall tiles degreased',
         'Fridge, microwave & oven (interior if empty) & exteriors wiped',
+        'Washing machine & dryer (interior if empty) & exteriors wiped',
         'Kitchen floor degreased, corners cleaned'
       ]},
       { icon: '🛁', name: 'Bathrooms', alt: '화장실 · 욕실', items: [
@@ -1715,6 +1728,7 @@ const I18N = {
         'Doors, frames, handles & door stops wiped',
         'Switches, sockets & plates wiped',
         'Light fixtures, AC exterior & air vents dusting',
+        'Ceiling fans (only if ladder is provided)',
         'Skirting boards, window sills & high dusting up to 3m',
         'Floor vacuuming & mopping (excludes floor steaming & moving heavy furniture)',
         'HDB household shelter & store room floor and shelves cleaned'
@@ -1742,6 +1756,7 @@ const I18N = {
       { t: 'Curtains above 3m', d: 'Double-height and high-ceiling homes exceed safe ladder reach — quoted separately after photos.' },
       { t: 'High-rise exterior glass & construction residue', d: 'Exterior glass is not done for safety; paint, cement and heavy mould are quoted separately.' }
     ],
+    exclNote: 'Note: The above scope of work serves as a general reference for typical services. Please let us know during booking if you have any specific requests.',
 
     promiseTitle: 'Our Promise',
     promiseSub: 'Grand opening Jan 2027',
@@ -1834,6 +1849,7 @@ function render() {
   document.getElementById('t_chkTitle').textContent = t.chkTitle;
   document.getElementById('t_chkSub').textContent = t.chkSub;
   document.getElementById('t_exclTitle').textContent = t.exclTitle;
+  document.getElementById('t_exclNote').textContent = t.exclNote;
   document.getElementById('t_promiseTitle').textContent = t.promiseTitle;
   document.getElementById('t_promiseSub').textContent = t.promiseSub;
   document.getElementById('t_faqTitle').textContent = t.faqTitle;
